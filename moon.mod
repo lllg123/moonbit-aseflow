@@ -19,7 +19,7 @@ repository = "https://github.com/yhsrtty/moonbit-aseflow"
 
 license = "Apache-2.0"
 
-keywords = ["aseprite", "sprite", "animation", "atlas", "gamedev"]
+keywords = [ "aseprite", "sprite", "animation", "atlas", "gamedev" ]
 
 preferred_target = "wasm-gc"
 

@@ -10,7 +10,7 @@ pub struct ExportBundle {
 ///|
 pub fn build_export_bundle(
   sheet : SpriteSheet,
-  atlas? : AtlasOptions = AtlasOptions::default()
+  atlas? : AtlasOptions = AtlasOptions::default(),
 ) -> ExportBundle {
   {
     sheet,
@@ -25,7 +25,7 @@ pub fn build_export_bundle(
 pub fn export_bundle_json(
   sheet : SpriteSheet,
   atlas? : AtlasOptions = AtlasOptions::default(),
-  indent? : Int = 2
+  indent? : Int = 2,
 ) -> String {
   build_export_bundle(sheet, atlas~).to_json().stringify(indent~)
 }

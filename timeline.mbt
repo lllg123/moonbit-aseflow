@@ -36,7 +36,7 @@ fn frame_indices(tag : FrameTag) -> Array[Int] {
         values.push(i)
       }
     PingPong => {
-      for i in tag.from..=tag.to {
+      for i in tag.from..<=tag.to {
         values.push(i)
       }
       if tag.to > tag.from {
@@ -46,7 +46,7 @@ fn frame_indices(tag : FrameTag) -> Array[Int] {
       }
     }
     Forward =>
-      for i in tag.from..=tag.to {
+      for i in tag.from..<=tag.to {
         values.push(i)
       }
   }
@@ -72,7 +72,10 @@ fn clip_from_tag(sheet : SpriteSheet, tag : FrameTag) -> AnimationClip {
 }
 
 ///|
-pub fn build_machine(sheet : SpriteSheet, initial? : String = "") -> AnimationMachine {
+pub fn build_machine(
+  sheet : SpriteSheet,
+  initial? : String = "",
+) -> AnimationMachine {
   let clips = sheet.tags.map(fn(tag) { clip_from_tag(sheet, tag) })
   let start = if initial == "" && clips.length() > 0 {
     clips[0].name
@@ -87,14 +90,17 @@ pub fn AnimationMachine::with_transition(
   self : AnimationMachine,
   from~ : String,
   event~ : String,
-  to~ : String
+  to~ : String,
 ) -> AnimationMachine {
   let transitions = self.transitions.copy()
   transitions.push({ from, event, to })
-  { ..self, transitions }
+  { ..self, transitions, }
 }
 
 ///|
-pub fn AnimationMachine::to_json_string(self : AnimationMachine, indent? : Int = 2) -> String {
+pub fn AnimationMachine::to_json_string(
+  self : AnimationMachine,
+  indent? : Int = 2,
+) -> String {
   self.to_json().stringify(indent~)
 }
