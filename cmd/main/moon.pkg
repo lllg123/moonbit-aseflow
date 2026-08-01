@@ -1,6 +1,6 @@
-// import {
-//   "2515050243qyf/moonbit-aseflow" @lib,
-// }
+import {
+  "2515050243qyf/moonbit-aseflow" @aseflow
+}
 
 options(
   "is-main": true,
