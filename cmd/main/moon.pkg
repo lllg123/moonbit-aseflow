@@ -1,7 +1,5 @@
 import {
-  "2515050243qyf/moonbit-aseflow" @aseflow
+  "2515050243qyf/moonbit-aseflow" @aseflow,
 }
 
-options(
-  "is-main": true,
-)
+pkgtype(kind: "executable")

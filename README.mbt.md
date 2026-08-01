@@ -28,25 +28,26 @@ moon run cmd/main
 The CLI prints a compact export bundle from a built-in sample. Library users can call `parse_aseprite_json` and `export_bundle_json` with JSON text from an Aseprite export.
 
 ```mbt check
+///|
 test {
   let json =
     #|{
-  #|  "frames": [{
-  #|    "filename": "hero_idle_0",
-  #|    "frame": {"x": 0, "y": 0, "w": 16, "h": 24},
-  #|    "rotated": false,
-  #|    "trimmed": false,
-  #|    "spriteSourceSize": {"x": 0, "y": 0, "w": 16, "h": 24},
-  #|    "sourceSize": {"w": 16, "h": 24},
-  #|    "duration": 100
-  #|  }],
-  #|  "meta": {
-  #|    "image": "hero.png",
-  #|    "size": {"w": 16, "h": 24},
-  #|    "frameTags": [{"name": "idle", "from": 0, "to": 0, "direction": "forward"}],
-  #|    "slices": []
-  #|  }
-  #|}
+    #|  "frames": [{
+    #|    "filename": "hero_idle_0",
+    #|    "frame": {"x": 0, "y": 0, "w": 16, "h": 24},
+    #|    "rotated": false,
+    #|    "trimmed": false,
+    #|    "spriteSourceSize": {"x": 0, "y": 0, "w": 16, "h": 24},
+    #|    "sourceSize": {"w": 16, "h": 24},
+    #|    "duration": 100
+    #|  }],
+    #|  "meta": {
+    #|    "image": "hero.png",
+    #|    "size": {"w": 16, "h": 24},
+    #|    "frameTags": [{"name": "idle", "from": 0, "to": 0, "direction": "forward"}],
+    #|    "slices": []
+    #|  }
+    #|}
   let sheet = parse_aseprite_json(json)
   let machine = build_machine(sheet)
   inspect(machine.initial, content="idle")
@@ -59,11 +60,16 @@ The repository is checked with the same commands used by CI:
 
 ```bash
 moon check --target all --deny-warn
-moon test --target all
-moon fmt --deny-warn
-moon info --deny-warn
+moon test --target wasm
+moon test --target wasm-gc
+moon test --target js
+moon fmt --check
+moon info
 moon run cmd/main
 ```
+
+`moon check --deny-warn` is the warning-as-error gate for the current toolchain. In `moon 0.1.20260713`, `fmt` and `info` do not accept `--deny-warn`, so CI uses their supported strict forms and verifies that generated files leave no diff.
+Native tests also pass the build plan when a C compiler is installed. On Windows machines without `cl`, `cc`, `gcc`, or `clang` in `PATH`, `moon test --target native` stops before compiling user code.
 
 ## Repository Notes
 

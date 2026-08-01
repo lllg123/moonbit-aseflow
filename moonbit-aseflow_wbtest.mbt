@@ -2,48 +2,48 @@
 fn sample_json() -> String {
   let text =
     #|{
-  #|  "frames": [
-  #|    {
-  #|      "filename": "hero_idle_0",
-  #|      "frame": {"x": 0, "y": 0, "w": 16, "h": 24},
-  #|      "rotated": false,
-  #|      "trimmed": false,
-  #|      "spriteSourceSize": {"x": 0, "y": 0, "w": 16, "h": 24},
-  #|      "sourceSize": {"w": 16, "h": 24},
-  #|      "duration": 100
-  #|    },
-  #|    {
-  #|      "filename": "hero_idle_1",
-  #|      "frame": {"x": 16, "y": 0, "w": 16, "h": 24},
-  #|      "rotated": false,
-  #|      "trimmed": false,
-  #|      "spriteSourceSize": {"x": 0, "y": 0, "w": 16, "h": 24},
-  #|      "sourceSize": {"w": 16, "h": 24},
-  #|      "duration": 110
-  #|    }
-  #|  ],
-  #|  "meta": {
-  #|    "image": "hero.png",
-  #|    "size": {"w": 32, "h": 24},
-  #|    "frameTags": [
-  #|      {"name": "idle", "from": 0, "to": 1, "direction": "forward"}
-  #|    ],
-  #|    "slices": [
-  #|      {
-  #|        "name": "button",
-  #|        "color": "#ff00ff",
-  #|        "keys": [
-  #|          {
-  #|            "frame": 0,
-  #|            "bounds": {"x": 0, "y": 0, "w": 16, "h": 16},
-  #|            "center": {"x": 4, "y": 4, "w": 8, "h": 8},
-  #|            "pivot": {"x": 8, "y": 8}
-  #|          }
-  #|        ]
-  #|      }
-  #|    ]
-  #|  }
-  #|}
+    #|  "frames": [
+    #|    {
+    #|      "filename": "hero_idle_0",
+    #|      "frame": {"x": 0, "y": 0, "w": 16, "h": 24},
+    #|      "rotated": false,
+    #|      "trimmed": false,
+    #|      "spriteSourceSize": {"x": 0, "y": 0, "w": 16, "h": 24},
+    #|      "sourceSize": {"w": 16, "h": 24},
+    #|      "duration": 100
+    #|    },
+    #|    {
+    #|      "filename": "hero_idle_1",
+    #|      "frame": {"x": 16, "y": 0, "w": 16, "h": 24},
+    #|      "rotated": false,
+    #|      "trimmed": false,
+    #|      "spriteSourceSize": {"x": 0, "y": 0, "w": 16, "h": 24},
+    #|      "sourceSize": {"w": 16, "h": 24},
+    #|      "duration": 110
+    #|    }
+    #|  ],
+    #|  "meta": {
+    #|    "image": "hero.png",
+    #|    "size": {"w": 32, "h": 24},
+    #|    "frameTags": [
+    #|      {"name": "idle", "from": 0, "to": 1, "direction": "forward"}
+    #|    ],
+    #|    "slices": [
+    #|      {
+    #|        "name": "button",
+    #|        "color": "#ff00ff",
+    #|        "keys": [
+    #|          {
+    #|            "frame": 0,
+    #|            "bounds": {"x": 0, "y": 0, "w": 16, "h": 16},
+    #|            "center": {"x": 4, "y": 4, "w": 8, "h": 8},
+    #|            "pivot": {"x": 8, "y": 8}
+    #|          }
+    #|        ]
+    #|      }
+    #|    ]
+    #|  }
+    #|}
   text
 }
 
@@ -67,9 +67,12 @@ test "build animation machine" {
 test "pack atlas rows" {
   let sheet = parse_aseprite_json(sample_json())
   let atlas = pack_rows(sheet, options={ max_width: 40, padding: 1 })
-  inspect(atlas.frames[1].packed.x, content=(
-    #|18
-  ))
+  inspect(
+    atlas.frames[1].packed.x,
+    content=(
+      #|18
+    ),
+  )
   inspect(atlas.size.h, content="26")
 }
 

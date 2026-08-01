@@ -39,10 +39,14 @@ pub fn collect_nine_patches(sheet : SpriteSheet) -> Array[NinePatch] {
 }
 
 ///|
-pub fn SourceFrame::with_box(self : SourceFrame, name~ : String, rect~ : Rect) -> SourceFrame {
+pub fn SourceFrame::with_box(
+  self : SourceFrame,
+  name~ : String,
+  rect~ : Rect,
+) -> SourceFrame {
   let boxes = self.boxes.copy()
   boxes.push({ name, rect })
-  { ..self, boxes }
+  { ..self, boxes, }
 }
 
 ///|
@@ -50,7 +54,7 @@ pub fn SpriteSheet::with_box(
   self : SpriteSheet,
   filename~ : String,
   name~ : String,
-  rect~ : Rect
+  rect~ : Rect,
 ) -> SpriteSheet {
   let frames : Array[SourceFrame] = []
   for frame in self.frames {
@@ -60,5 +64,5 @@ pub fn SpriteSheet::with_box(
       frames.push(frame)
     }
   }
-  { ..self, frames }
+  { ..self, frames, }
 }

@@ -26,7 +26,10 @@ pub fn AtlasOptions::default() -> AtlasOptions {
 }
 
 ///|
-pub fn pack_rows(sheet : SpriteSheet, options? : AtlasOptions = AtlasOptions::default()) -> AtlasPlan {
+pub fn pack_rows(
+  sheet : SpriteSheet,
+  options? : AtlasOptions = AtlasOptions::default(),
+) -> AtlasPlan {
   let mut x = options.padding
   let mut y = options.padding
   let mut row_h = 0
@@ -59,7 +62,11 @@ pub fn pack_rows(sheet : SpriteSheet, options? : AtlasOptions = AtlasOptions::de
     image: sheet.image,
     size: { w: options.max_width, h: height },
     frames: packed,
-    occupancy: if area == 0 { 0.0 } else { used_area.to_double() / area.to_double() },
+    occupancy: if area == 0 {
+      0.0
+    } else {
+      used_area.to_double() / area.to_double()
+    },
   }
 }
 

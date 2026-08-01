@@ -32,15 +32,27 @@ pub fn validate_sheet(sheet : SpriteSheet) -> Array[Diagnostic] {
   }
   for frame in sheet.frames {
     if frame.duration <= 0 {
-      diagnostics.push(error("invalid_duration", "frame duration must be positive: \{frame.filename}"))
+      diagnostics.push(
+        error(
+          "invalid_duration",
+          "frame duration must be positive: \{frame.filename}",
+        ),
+      )
     }
     if frame.source_size.w <= 0 || frame.source_size.h <= 0 {
-      diagnostics.push(error("invalid_source_size", "frame source size must be positive: \{frame.filename}"))
+      diagnostics.push(
+        error(
+          "invalid_source_size",
+          "frame source size must be positive: \{frame.filename}",
+        ),
+      )
     }
   }
   for tag in sheet.tags {
     if tag.from < 0 || tag.to < tag.from || tag.to >= sheet.frames.length() {
-      diagnostics.push(error("tag_out_of_range", "tag range is outside frames: \{tag.name}"))
+      diagnostics.push(
+        error("tag_out_of_range", "tag range is outside frames: \{tag.name}"),
+      )
     }
     if tag.name == "" {
       diagnostics.push(warning("empty_tag_name", "frame tag has an empty name"))
@@ -60,6 +72,9 @@ pub fn has_errors(diagnostics : ArrayView[Diagnostic]) -> Bool {
 }
 
 ///|
-pub fn diagnostics_to_json(diagnostics : Array[Diagnostic], indent? : Int = 2) -> String {
+pub fn diagnostics_to_json(
+  diagnostics : Array[Diagnostic],
+  indent? : Int = 2,
+) -> String {
   diagnostics.to_json().stringify(indent~)
 }
