@@ -1,1 +1,80 @@
-# 2515050243qyf/moonbit-aseflow
+# moonbit-aseflow
+
+moonbit-aseflow is a MoonBit library and small CLI preview for turning Aseprite JSON sprite-sheet exports into engine-facing asset data.
+
+The project is aimed at pixel-art game workflows where artists work in Aseprite, while MoonBit code needs stable data for animation clips, texture atlas placement, nine-patch UI slices, collision boxes, and state-machine exports.
+
+## Scope
+
+- Parse Aseprite array-style JSON exports.
+- Normalize frame rectangles, source sizes, durations, frame tags, and slices.
+- Build animation clips from `frameTags`.
+- Produce a deterministic row-based atlas layout plan.
+- Extract nine-patch metadata from Aseprite slices.
+- Attach named collision boxes to frames.
+- Export a combined JSON bundle for game runtimes and tools.
+- Report diagnostics for invalid frame data and tag ranges.
+
+The current package intentionally keeps image encoding out of the core. It produces a layout plan that a later PNG backend, build script, or game engine importer can consume.
+
+## Quick Start
+
+```bash
+moon check
+moon test
+moon run cmd/main
+```
+
+The CLI prints a compact export bundle from a built-in sample. Library users can call `parse_aseprite_json` and `export_bundle_json` with JSON text from an Aseprite export.
+
+```mbt check
+test {
+  let json =
+    #|{
+  #|  "frames": [{
+  #|    "filename": "hero_idle_0",
+  #|    "frame": {"x": 0, "y": 0, "w": 16, "h": 24},
+  #|    "rotated": false,
+  #|    "trimmed": false,
+  #|    "spriteSourceSize": {"x": 0, "y": 0, "w": 16, "h": 24},
+  #|    "sourceSize": {"w": 16, "h": 24},
+  #|    "duration": 100
+  #|  }],
+  #|  "meta": {
+  #|    "image": "hero.png",
+  #|    "size": {"w": 16, "h": 24},
+  #|    "frameTags": [{"name": "idle", "from": 0, "to": 0, "direction": "forward"}],
+  #|    "slices": []
+  #|  }
+  #|}
+  let sheet = parse_aseprite_json(json)
+  let machine = build_machine(sheet)
+  inspect(machine.initial, content="idle")
+}
+```
+
+## Validation
+
+The repository is checked with the same commands used by CI:
+
+```bash
+moon check --target all --deny-warn
+moon test --target all
+moon fmt --deny-warn
+moon info --deny-warn
+moon run cmd/main
+```
+
+## Repository Notes
+
+- License: Apache-2.0.
+- Source and prior-art notes: `docs/SOURCES.md`.
+- Hackathon self-check: `docs/HACKATHON_CHECKLIST.md`.
+- The MoonBit module lives at repository root so automated checks can run without extra `-C` flags.
+
+## Roadmap
+
+- Add object-style Aseprite `frames` map support.
+- Add file/stdin CLI when the stable MoonBit I/O layer is selected for the target backend.
+- Add PNG atlas emission as an optional backend.
+- Add engine presets for Godot, Phaser, and custom MoonBit runtimes.
