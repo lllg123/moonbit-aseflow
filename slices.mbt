@@ -27,6 +27,35 @@ pub fn Slice::to_nine_patch(self : Slice) -> NinePatch? {
 }
 
 ///|
+pub fn Slice::key_at(self : Slice, frame : Int) -> SliceKey? {
+  match self.keys.search_by(fn(key) { key.frame == frame }) {
+    Some(index) => Some(self.keys[index])
+    None => None
+  }
+}
+
+///|
+pub fn Slice::to_nine_patch_at(self : Slice, frame : Int) -> NinePatch? {
+  let key = match self.key_at(frame) {
+    Some(key) => key
+    None => return self.to_nine_patch()
+  }
+  match key.center {
+    None => None
+    Some(center) =>
+      Some({
+        name: self.name,
+        outer: key.bounds,
+        center,
+        left: center.x - key.bounds.x,
+        right: key.bounds.right() - center.right(),
+        top: center.y - key.bounds.y,
+        bottom: key.bounds.bottom() - center.bottom(),
+      })
+  }
+}
+
+///|
 pub fn collect_nine_patches(sheet : SpriteSheet) -> Array[NinePatch] {
   let patches : Array[NinePatch] = []
   for slice in sheet.slices {
@@ -36,6 +65,44 @@ pub fn collect_nine_patches(sheet : SpriteSheet) -> Array[NinePatch] {
     }
   }
   patches
+}
+
+///|
+pub fn collect_nine_patches_at(
+  sheet : SpriteSheet,
+  frame : Int,
+) -> Array[NinePatch] {
+  let patches : Array[NinePatch] = []
+  for slice in sheet.slices {
+    match slice.to_nine_patch_at(frame) {
+      Some(patch) => patches.push(patch)
+      None => ()
+    }
+  }
+  patches
+}
+
+///|
+pub fn attach_collision_slices(sheet : SpriteSheet) -> SpriteSheet {
+  let mut result = sheet
+  for slice in sheet.slices {
+    if slice.name.contains("collision") ||
+      slice.name.contains("hitbox") ||
+      slice.name.contains("hurtbox") {
+      for key in slice.keys {
+        match result.frame_at(key.frame) {
+          Some(frame) =>
+            result = result.with_box(
+              filename=frame.filename,
+              name=slice.name,
+              rect=key.bounds,
+            )
+          None => ()
+        }
+      }
+    }
+  }
+  result
 }
 
 ///|

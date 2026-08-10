@@ -28,6 +28,12 @@ pub struct AnimationMachine {
 } derive(Debug, Eq, ToJson, FromJson)
 
 ///|
+pub suberror AnimationError {
+  TagOutOfRange(String)
+  EmptyTagName
+} derive(Debug, Eq, ToJson, FromJson)
+
+///|
 fn frame_indices(tag : FrameTag) -> Array[Int] {
   let values : Array[Int] = []
   match tag.direction {
@@ -76,13 +82,66 @@ pub fn build_machine(
   sheet : SpriteSheet,
   initial? : String = "",
 ) -> AnimationMachine {
-  let clips = sheet.tags.map(fn(tag) { clip_from_tag(sheet, tag) })
+  let clips = sheet.tags.filter_map(fn(tag) {
+    if tag.from < 0 || tag.to < tag.from || tag.to >= sheet.frames.length() {
+      None
+    } else {
+      Some(clip_from_tag(sheet, tag))
+    }
+  })
   let start = if initial == "" && clips.length() > 0 {
     clips[0].name
   } else {
     initial
   }
   { initial: start, clips, transitions: [] }
+}
+
+///|
+pub fn build_machine_checked(
+  sheet : SpriteSheet,
+  initial? : String = "",
+) -> AnimationMachine raise {
+  for tag in sheet.tags {
+    if tag.name == "" {
+      raise EmptyTagName
+    }
+    if tag.from < 0 || tag.to < tag.from || tag.to >= sheet.frames.length() {
+      raise TagOutOfRange(tag.name)
+    }
+  }
+  build_machine(sheet, initial~)
+}
+
+///|
+pub fn AnimationClip::total_duration(self : AnimationClip) -> Int {
+  self.durations.fold(init=0, (total, duration) => total + duration)
+}
+
+///|
+pub fn AnimationMachine::clip_named(
+  self : AnimationMachine,
+  name : String,
+) -> AnimationClip? {
+  match self.clips.search_by(fn(clip) { clip.name == name }) {
+    Some(index) => Some(self.clips[index])
+    None => None
+  }
+}
+
+///|
+pub fn AnimationMachine::transition_target(
+  self : AnimationMachine,
+  from~ : String,
+  event~ : String,
+) -> String? {
+  match
+    self.transitions.search_by(fn(transition) {
+      transition.from == from && transition.event == event
+    }) {
+    Some(index) => Some(self.transitions[index].to)
+    None => None
+  }
 }
 
 ///|

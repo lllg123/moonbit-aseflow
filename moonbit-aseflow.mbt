@@ -46,6 +46,15 @@ pub struct Slice {
   bounds : Rect
   center : Rect?
   pivot : Point?
+  keys : Array[SliceKey]
+} derive(Debug, Eq, ToJson, FromJson)
+
+///|
+pub struct SliceKey {
+  frame : Int
+  bounds : Rect
+  center : Rect?
+  pivot : Point?
 } derive(Debug, Eq, ToJson, FromJson)
 
 ///|
@@ -85,8 +94,37 @@ pub fn Rect::bottom(self : Rect) -> Int {
 }
 
 ///|
+pub fn Rect::is_empty(self : Rect) -> Bool {
+  self.w <= 0 || self.h <= 0
+}
+
+///|
+pub fn Rect::contains_rect(self : Rect, other : Rect) -> Bool {
+  other.x >= self.x &&
+  other.y >= self.y &&
+  other.right() <= self.right() &&
+  other.bottom() <= self.bottom()
+}
+
+///|
 pub fn Size::area(self : Size) -> Int {
   self.w * self.h
+}
+
+///|
+pub fn SpriteSheet::frame_at(self : SpriteSheet, index : Int) -> SourceFrame? {
+  self.frames.get(index)
+}
+
+///|
+pub fn SpriteSheet::find_frame(
+  self : SpriteSheet,
+  filename : String,
+) -> SourceFrame? {
+  match self.frames.search_by(fn(frame) { frame.filename == filename }) {
+    Some(index) => Some(self.frames[index])
+    None => None
+  }
 }
 
 ///|

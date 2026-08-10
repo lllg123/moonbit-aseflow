@@ -21,6 +21,13 @@ pub struct AtlasPlan {
 } derive(Debug, Eq, ToJson, FromJson)
 
 ///|
+pub suberror AtlasError {
+  InvalidMaxWidth(Int)
+  InvalidPadding(Int)
+  FrameTooWide(String, Int, Int)
+} derive(Debug, Eq, ToJson, FromJson)
+
+///|
 pub fn AtlasOptions::default() -> AtlasOptions {
   { max_width: 1024, padding: 1 }
 }
@@ -68,6 +75,30 @@ pub fn pack_rows(
       used_area.to_double() / area.to_double()
     },
   }
+}
+
+///|
+pub fn pack_rows_checked(
+  sheet : SpriteSheet,
+  options? : AtlasOptions = AtlasOptions::default(),
+) -> AtlasPlan raise {
+  if options.max_width <= 0 {
+    raise InvalidMaxWidth(options.max_width)
+  }
+  if options.padding < 0 {
+    raise InvalidPadding(options.padding)
+  }
+  for frame in sheet.frames {
+    if frame.source_size.w + options.padding * 2 > options.max_width {
+      raise FrameTooWide(frame.filename, frame.source_size.w, options.max_width)
+    }
+  }
+  pack_rows(sheet, options~)
+}
+
+///|
+pub fn AtlasPlan::packed_area(self : AtlasPlan) -> Int {
+  self.frames.fold(init=0, (total, frame) => total + frame.packed.area())
 }
 
 ///|
