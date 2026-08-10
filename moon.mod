@@ -9,7 +9,7 @@
 //   "moonbitlang/x@0.4.6",
 // }
 
-name = "2515050243qyf/moonbit-aseflow"
+name = "lllg123/moonbit-aseflow"
 
 version = "0.1.0"
 
