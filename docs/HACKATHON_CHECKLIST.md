@@ -2,12 +2,13 @@
 
 ## Repository
 
-- Public GitHub repository: planned as `yhsrtty/moonbit-aseflow`.
-- GitLink repository: planned as `moonbit-aseflow` under the logged-in GitLink account.
+- Public GitHub repository: `lllg123/moonbit-aseflow`.
+- GitLink repository: `lllglllg/moonbit_aseflow`.
 - Default branch: `main`.
 - License: Apache-2.0.
 - README: project goal, scope, usage, validation commands, and roadmap.
 - Source note: see `docs/SOURCES.md`.
+- Benchmark fixtures: see `docs/BENCHMARKS.md`.
 
 ## Engineering
 
@@ -34,9 +35,11 @@ Native tests require a system C compiler; this local machine currently has none 
 - Collision box attachment.
 - Animation state machine export.
 - Diagnostics for invalid resource data.
+- Object-style JSON normalization.
+- Multi-key slice lookup and collision-slice attachment.
+- Reproducible benchmark reports.
 
 ## Current Limits
 
 - PNG pixel packing is represented as a deterministic layout plan; image encoding can be added as a later backend.
-- Aseprite object-style `frames` maps are not yet normalized; array-style exports are supported.
-- CLI currently runs a built-in preview sample while the library accepts JSON strings.
+- CLI currently runs a built-in preview sample while the library accepts JSON strings and checked-in fixtures.

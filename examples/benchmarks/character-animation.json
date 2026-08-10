@@ -1,0 +1,91 @@
+{
+  "frames": [
+    {
+      "filename": "character_idle_0",
+      "frame": { "x": 0, "y": 0, "w": 24, "h": 32 },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": { "x": 2, "y": 0, "w": 20, "h": 32 },
+      "sourceSize": { "w": 24, "h": 32 },
+      "duration": 120
+    },
+    {
+      "filename": "character_idle_1",
+      "frame": { "x": 24, "y": 0, "w": 24, "h": 32 },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": { "x": 1, "y": 0, "w": 22, "h": 32 },
+      "sourceSize": { "w": 24, "h": 32 },
+      "duration": 120
+    },
+    {
+      "filename": "character_run_0",
+      "frame": { "x": 48, "y": 0, "w": 24, "h": 32 },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": { "x": 0, "y": 1, "w": 24, "h": 31 },
+      "sourceSize": { "w": 24, "h": 32 },
+      "duration": 80
+    },
+    {
+      "filename": "character_run_1",
+      "frame": { "x": 72, "y": 0, "w": 24, "h": 32 },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": { "x": 1, "y": 1, "w": 22, "h": 31 },
+      "sourceSize": { "w": 24, "h": 32 },
+      "duration": 80
+    },
+    {
+      "filename": "character_run_2",
+      "frame": { "x": 96, "y": 0, "w": 24, "h": 32 },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 24, "h": 32 },
+      "sourceSize": { "w": 24, "h": 32 },
+      "duration": 80
+    }
+  ],
+  "meta": {
+    "image": "character.png",
+    "size": { "w": 120, "h": 32 },
+    "frameTags": [
+      { "name": "idle", "from": 0, "to": 1, "direction": "forward" },
+      { "name": "run", "from": 2, "to": 4, "direction": "pingpong" }
+    ],
+    "slices": [
+      {
+        "name": "player_hitbox",
+        "color": "#ff0000ff",
+        "keys": [
+          {
+            "frame": 0,
+            "bounds": { "x": 6, "y": 8, "w": 12, "h": 22 },
+            "pivot": { "x": 12, "y": 32 }
+          },
+          {
+            "frame": 2,
+            "bounds": { "x": 4, "y": 8, "w": 16, "h": 22 },
+            "pivot": { "x": 12, "y": 32 }
+          }
+        ]
+      },
+      {
+        "name": "dialog_panel",
+        "color": "#00ff00ff",
+        "keys": [
+          {
+            "frame": 0,
+            "bounds": { "x": 0, "y": 0, "w": 24, "h": 16 },
+            "center": { "x": 4, "y": 4, "w": 16, "h": 8 }
+          },
+          {
+            "frame": 1,
+            "bounds": { "x": 0, "y": 0, "w": 24, "h": 16 },
+            "center": { "x": 3, "y": 4, "w": 18, "h": 8 }
+          }
+        ]
+      }
+    ]
+  }
+}

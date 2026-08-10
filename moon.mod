@@ -15,7 +15,7 @@ version = "0.1.0"
 
 readme = "README.mbt.md"
 
-repository = "https://github.com/yhsrtty/moonbit-aseflow"
+repository = "https://github.com/lllg123/moonbit-aseflow"
 
 license = "Apache-2.0"
 

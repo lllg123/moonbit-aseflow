@@ -10,7 +10,7 @@ moonbit-aseflow 是面向 MoonBit 游戏与交互应用生态的像素动画资�
 
 ## 核心功能范围
 
-项目已实现 Aseprite array-style JSON 解析与归一化、frameTags 到动画 clip 的转换、确定性的行式图集布局计划、slice 到九宫格数据的提取、按帧附加命名碰撞盒、动画状态机导出、资源诊断信息生成，以及一个可运行的 CLI 预览入口。后续可扩展 object-style frames、PNG 图集输出、stdin/file CLI、Godot/Phaser/MoonBit runtime 预设等后端。
+项目已实现 Aseprite array-style 与 object-style JSON 解析归一化、frameTags 到动画 clip 的转换、确定性的行式图集布局计划、slice 多关键帧与九宫格数据提取、按命名约定附加碰撞盒、动画状态机导出、资源诊断、严格图集约束和可重复基准报告，以及一个可运行的 CLI 预览入口。后续可扩展 PNG 图集输出、stdin/file CLI、Godot/Phaser/MoonBit runtime 预设等后端。
 
 ## MoonBit 适配性
 

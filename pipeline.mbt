@@ -12,12 +12,13 @@ pub fn build_export_bundle(
   sheet : SpriteSheet,
   atlas? : AtlasOptions = AtlasOptions::default(),
 ) -> ExportBundle {
+  let enriched = attach_collision_slices(sheet)
   {
-    sheet,
-    atlas: pack_rows(sheet, options=atlas),
-    machine: build_machine(sheet),
-    nine_patches: collect_nine_patches(sheet),
-    diagnostics: validate_sheet(sheet),
+    sheet: enriched,
+    atlas: pack_rows(enriched, options=atlas),
+    machine: build_machine(enriched),
+    nine_patches: collect_nine_patches(enriched),
+    diagnostics: validate_sheet(enriched),
   }
 }
 

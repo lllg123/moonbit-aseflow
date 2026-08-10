@@ -7,11 +7,19 @@ import {
 }
 
 // Values
+pub fn attach_collision_slices(SpriteSheet) -> SpriteSheet
+
+pub fn benchmark_report(String, String, atlas? : AtlasOptions) -> BenchmarkReport raise
+
 pub fn build_export_bundle(SpriteSheet, atlas? : AtlasOptions) -> ExportBundle
 
 pub fn build_machine(SpriteSheet, initial? : String) -> AnimationMachine
 
+pub fn build_machine_checked(SpriteSheet, initial? : String) -> AnimationMachine raise
+
 pub fn collect_nine_patches(SpriteSheet) -> Array[NinePatch]
+
+pub fn collect_nine_patches_at(SpriteSheet, Int) -> Array[NinePatch]
 
 pub fn convert_aseprite_json(String, indent? : Int) -> String raise
 
@@ -23,17 +31,31 @@ pub fn has_errors(ArrayView[Diagnostic]) -> Bool
 
 pub fn pack_rows(SpriteSheet, options? : AtlasOptions) -> AtlasPlan
 
+pub fn pack_rows_checked(SpriteSheet, options? : AtlasOptions) -> AtlasPlan raise
+
 pub fn parse_aseprite_json(String) -> SpriteSheet raise
 
 pub fn parse_sheet(String) -> SpriteSheet raise
 
 pub fn sheet_to_json(SpriteSheet, indent? : Int) -> String
 
+pub fn summarize_diagnostics(ArrayView[Diagnostic]) -> DiagnosticSummary
+
 pub fn total_duration(SpriteSheet) -> Int
 
 pub fn validate_sheet(SpriteSheet) -> Array[Diagnostic]
 
 // Errors
+pub suberror AnimationError {
+  TagOutOfRange(String)
+  EmptyTagName
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+
+pub suberror AtlasError {
+  InvalidMaxWidth(Int)
+  InvalidPadding(Int)
+  FrameTooWide(String, Int, Int)
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
 
 // Types and methods
 pub struct AnimationClip {
@@ -43,13 +65,16 @@ pub struct AnimationClip {
   direction : Direction
   loop_mode : LoopMode
 } derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn AnimationClip::total_duration(Self) -> Int
 
 pub struct AnimationMachine {
   initial : String
   clips : Array[AnimationClip]
   transitions : Array[StateTransition]
 } derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn AnimationMachine::clip_named(Self, String) -> AnimationClip?
 pub fn AnimationMachine::to_json_string(Self, indent? : Int) -> String
+pub fn AnimationMachine::transition_target(Self, from~ : String, event~ : String) -> String?
 pub fn AnimationMachine::with_transition(Self, from~ : String, event~ : String, to~ : String) -> Self
 
 pub struct AtlasOptions {
@@ -64,7 +89,22 @@ pub struct AtlasPlan {
   frames : Array[PackedFrame]
   occupancy : Double
 } derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn AtlasPlan::packed_area(Self) -> Int
 pub fn AtlasPlan::to_json_string(Self, indent? : Int) -> String
+
+pub struct BenchmarkReport {
+  name : String
+  frames : Int
+  tags : Int
+  slices : Int
+  total_duration : Int
+  atlas_size : Size
+  packed_area : Int
+  occupancy : Double
+  errors : Int
+  warnings : Int
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn BenchmarkReport::to_json_string(Self, indent? : Int) -> String
 
 pub struct CollisionBox {
   name : String
@@ -75,6 +115,11 @@ pub struct Diagnostic {
   severity : Severity
   code : String
   message : String
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+
+pub struct DiagnosticSummary {
+  errors : Int
+  warnings : Int
 } derive(Eq, ToJson, @debug.Debug, @json.FromJson)
 
 pub enum Direction {
@@ -134,6 +179,8 @@ type RawFrameTag derive(Eq, ToJson, @debug.Debug, @json.FromJson)
 
 type RawMeta derive(Eq, ToJson, @debug.Debug, @json.FromJson)
 
+type RawObjectAsepriteSheet derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+
 type RawSlice derive(Eq, ToJson, @debug.Debug, @json.FromJson)
 
 type RawSliceKey derive(Eq, ToJson, @debug.Debug, @json.FromJson)
@@ -146,6 +193,8 @@ pub struct Rect {
 } derive(Eq, ToJson, @debug.Debug, @json.FromJson)
 pub fn Rect::area(Self) -> Int
 pub fn Rect::bottom(Self) -> Int
+pub fn Rect::contains_rect(Self, Self) -> Bool
+pub fn Rect::is_empty(Self) -> Bool
 pub fn Rect::right(Self) -> Int
 
 pub enum Severity {
@@ -165,8 +214,18 @@ pub struct Slice {
   bounds : Rect
   center : Rect?
   pivot : Point?
+  keys : Array[SliceKey]
 } derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn Slice::key_at(Self, Int) -> SliceKey?
 pub fn Slice::to_nine_patch(Self) -> NinePatch?
+pub fn Slice::to_nine_patch_at(Self, Int) -> NinePatch?
+
+pub struct SliceKey {
+  frame : Int
+  bounds : Rect
+  center : Rect?
+  pivot : Point?
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
 
 pub struct SourceFrame {
   filename : String
@@ -187,6 +246,8 @@ pub struct SpriteSheet {
   tags : Array[FrameTag]
   slices : Array[Slice]
 } derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn SpriteSheet::find_frame(Self, String) -> SourceFrame?
+pub fn SpriteSheet::frame_at(Self, Int) -> SourceFrame?
 pub fn SpriteSheet::with_box(Self, filename~ : String, name~ : String, rect~ : Rect) -> Self
 
 pub struct StateTransition {

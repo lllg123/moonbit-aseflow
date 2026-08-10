@@ -7,13 +7,16 @@ The project is aimed at pixel-art game workflows where artists work in Aseprite,
 ## Scope
 
 - Parse Aseprite array-style JSON exports.
+- Parse Aseprite object-style JSON exports with deterministic filename ordering.
 - Normalize frame rectangles, source sizes, durations, frame tags, and slices.
 - Build animation clips from `frameTags`.
 - Produce a deterministic row-based atlas layout plan.
 - Extract nine-patch metadata from Aseprite slices.
 - Attach named collision boxes to frames.
+- Convert convention-based collision and hitbox slices into frame boxes.
 - Export a combined JSON bundle for game runtimes and tools.
-- Report diagnostics for invalid frame data and tag ranges.
+- Report diagnostics for invalid geometry, duplicate names, tag ranges, and slice keyframes.
+- Produce reproducible benchmark reports from the checked-in fixtures.
 
 The current package intentionally keeps image encoding out of the core. It produces a layout plan that a later PNG backend, build script, or game engine importer can consume.
 
@@ -26,6 +29,9 @@ moon run cmd/main
 ```
 
 The CLI prints a compact export bundle from a built-in sample. Library users can call `parse_aseprite_json` and `export_bundle_json` with JSON text from an Aseprite export.
+
+The repository includes public-format fixtures under `examples/benchmarks`. Use
+`benchmark_report` when a build needs a stable summary for regression checks.
 
 ```mbt check
 ///|
@@ -75,12 +81,12 @@ Native tests also pass the build plan when a C compiler is installed. On Windows
 
 - License: Apache-2.0.
 - Source and prior-art notes: `docs/SOURCES.md`.
+- Benchmark data and provenance: `docs/BENCHMARKS.md`.
 - Hackathon self-check: `docs/HACKATHON_CHECKLIST.md`.
 - The MoonBit module lives at repository root so automated checks can run without extra `-C` flags.
 
 ## Roadmap
 
-- Add object-style Aseprite `frames` map support.
 - Add file/stdin CLI when the stable MoonBit I/O layer is selected for the target backend.
 - Add PNG atlas emission as an optional backend.
 - Add engine presets for Godot, Phaser, and custom MoonBit runtimes.
