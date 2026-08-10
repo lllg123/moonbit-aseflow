@@ -259,4 +259,3 @@ pub struct StateTransition {
 // Type aliases
 
 // Traits
-
