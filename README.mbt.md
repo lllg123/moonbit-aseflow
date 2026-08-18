@@ -19,6 +19,7 @@ MoonBit, or a generic consumer.
 - Pack source frames with row, compact-row, or power-of-two atlas strategies.
 - Detect invalid geometry, invalid tags, duplicate names, and bad slice data.
 - Produce quality reports, reproducible benchmark summaries, and deterministic runtime manifests.
+- Select from validated engine, quality, atlas, and runtime profiles for repeatable builds.
 
 ## Quick start
 
@@ -70,7 +71,7 @@ workloads are recorded in [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md).
 
 ## Tests and CI
 
-The repository contains 1,017 executable MoonBit tests, including a boundary
+The repository contains 1,022 executable MoonBit tests, including a boundary
 matrix for rectangle and atlas invariants. CI installs the current MoonBit
 stable toolchain, updates the registry, checks every backend with warnings
 denied, runs wasm/wasm-gc/JS tests, verifies formatting and generated

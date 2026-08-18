@@ -15,15 +15,35 @@ pub fn animation_contains(AnimationClip, String) -> Bool
 
 pub fn animation_metrics(AnimationClip) -> AnimationMetrics
 
+pub fn atlas_candidates_for_widths(SpriteSheet, Array[Int], Int) -> Array[AtlasCandidate]
+
 pub fn atlas_frame_names(AtlasPlan) -> Array[String]
 
 pub fn atlas_has_overlap(AtlasPlan) -> Bool
 
 pub fn atlas_is_deterministic(AtlasPlan, AtlasPlan) -> Bool
 
+pub fn atlas_is_power_of_two(Size) -> Bool
+
 pub fn atlas_metrics(AtlasPlan) -> AtlasMetrics
 
+pub fn atlas_profile_count() -> Int
+
+pub fn atlas_profile_named(String) -> AtlasProfile?
+
+pub fn atlas_profile_names() -> Array[String]
+
+pub fn atlas_profiles() -> Array[AtlasProfile]
+
+pub fn atlas_recommendation_summary(AtlasRecommendation) -> String
+
 pub fn atlas_source_bounds(AtlasPlan) -> Rect?
+
+pub fn atlas_strategy_name(AtlasStrategy) -> String
+
+pub fn atlas_waste(AtlasCandidate) -> Int
+
+pub fn atlas_waste_ratio(AtlasCandidate) -> Double
 
 pub fn attach_collision_slices(SpriteSheet) -> SpriteSheet
 
@@ -31,11 +51,31 @@ pub fn average_frame_duration(SpriteSheet) -> Double
 
 pub fn benchmark_report(String, String, atlas? : AtlasOptions) -> BenchmarkReport raise
 
+pub fn best_atlas_profile(SpriteSheet, Bool) -> AtlasProfile?
+
+pub fn best_engine_profile(SpriteSheet, RuntimeTarget) -> EngineProfile?
+
+pub fn best_width_for_area(SpriteSheet, Array[Int], Int) -> AtlasCandidate?
+
+pub fn best_width_for_occupancy(SpriteSheet, Array[Int], Int) -> AtlasCandidate?
+
 pub fn build_export_bundle(SpriteSheet, atlas? : AtlasOptions) -> ExportBundle
 
 pub fn build_machine(SpriteSheet, initial? : String) -> AnimationMachine
 
 pub fn build_machine_checked(SpriteSheet, initial? : String) -> AnimationMachine raise
+
+pub fn build_workflow(SpriteSheet, WorkflowOptions) -> WorkflowReport
+
+pub fn canonicalize_sheet(SpriteSheet) -> SpriteSheet
+
+pub fn catalog_entry(String, SpriteSheet) -> CatalogEntry
+
+pub fn catalog_from_sheets(Array[CatalogInput]) -> AssetCatalog
+
+pub fn catalog_json(Array[CatalogInput], indent? : Int) -> String
+
+pub fn catalog_validate(AssetCatalog) -> Bool
 
 pub fn collect_nine_patches(SpriteSheet) -> Array[NinePatch]
 
@@ -45,11 +85,27 @@ pub fn compare_quality(QualityReport, QualityReport) -> Int
 
 pub fn convert_aseprite_json(String, indent? : Int) -> String raise
 
+pub fn development_workflow(SpriteSheet, String) -> WorkflowReport
+
 pub fn diagnostics_error_count(SpriteSheet) -> Int
 
 pub fn diagnostics_to_json(Array[Diagnostic], indent? : Int) -> String
 
 pub fn diagnostics_warning_count(SpriteSheet) -> Int
+
+pub fn engine_profile_count() -> Int
+
+pub fn engine_profile_json(indent? : Int) -> String
+
+pub fn engine_profile_named(String) -> EngineProfile?
+
+pub fn engine_profile_names() -> Array[String]
+
+pub fn engine_profiles() -> Array[EngineProfile]
+
+pub fn engine_profiles_for(RuntimeTarget) -> Array[EngineProfile]
+
+pub fn engine_profiles_supporting(SpriteSheet) -> Array[EngineProfile]
 
 pub fn export_bundle_json(SpriteSheet, atlas? : AtlasOptions, indent? : Int) -> String
 
@@ -71,7 +127,21 @@ pub fn machine_transition_count(AnimationMachine) -> Int
 
 pub fn machine_unique_frame_names(AnimationMachine) -> Array[String]
 
+pub fn mobile_atlas_profiles() -> Array[AtlasProfile]
+
+pub fn normalize_frame_positions(SpriteSheet) -> SpriteSheet
+
 pub fn normalize_rect(Rect) -> Rect
+
+pub fn offset_sheet(SpriteSheet, Point) -> SpriteSheet
+
+pub fn optimize_atlas(SpriteSheet, AtlasObjective) -> AtlasRecommendation
+
+pub fn optimize_for_mobile(SpriteSheet) -> AtlasRecommendation
+
+pub fn optimize_for_ui(SpriteSheet) -> AtlasRecommendation
+
+pub fn optimize_for_web(SpriteSheet) -> AtlasRecommendation
 
 pub fn pack_rows(SpriteSheet, options? : AtlasOptions) -> AtlasPlan
 
@@ -85,9 +155,19 @@ pub fn parse_aseprite_json(String) -> SpriteSheet raise
 
 pub fn parse_sheet(String) -> SpriteSheet raise
 
+pub fn passing_quality_profiles(QualityReport) -> Array[QualityProfile]
+
 pub fn quality_gate(SpriteSheet, atlas? : AtlasOptions) -> Bool
 
+pub fn quality_profile_count() -> Int
+
+pub fn quality_profile_named(String) -> QualityProfile?
+
+pub fn quality_profiles() -> Array[QualityProfile]
+
 pub fn quality_report(SpriteSheet, atlas? : AtlasOptions) -> QualityReport
+
+pub fn recommend_atlas(SpriteSheet, max_width~ : Int, padding~ : Int, objective? : AtlasObjective) -> AtlasRecommendation
 
 pub fn rect_area_sum(ArrayView[Rect]) -> Int
 
@@ -95,11 +175,55 @@ pub fn rect_bounds(ArrayView[Rect]) -> Rect?
 
 pub fn rects_overlap_any(ArrayView[Rect]) -> Bool
 
+pub fn release_workflow(SpriteSheet, String) -> WorkflowReport
+
+pub fn rename_sheet_frames(SpriteSheet, String) -> SpriteSheet
+
+pub fn retime_sheet(SpriteSheet, Int) -> SpriteSheet
+
+pub fn run_validation_rules(SpriteSheet) -> ValidationResult
+
+pub fn runtime_all_valid(Array[RuntimeManifest]) -> Bool
+
+pub fn runtime_manifest(ExportBundle, String, RuntimeTarget) -> RuntimeManifest
+
+pub fn runtime_manifest_named(ExportBundle, String, String) -> RuntimeManifest
+
+pub fn runtime_manifest_summary(RuntimeManifest) -> String
+
+pub fn runtime_manifests(ExportBundle, String) -> Array[RuntimeManifest]
+
+pub fn runtime_payload_size(RuntimeManifest) -> Int
+
+pub fn runtime_preset_count() -> Int
+
+pub fn runtime_preset_named(String) -> RuntimePreset?
+
+pub fn runtime_presets() -> Array[RuntimePreset]
+
+pub fn runtime_presets_for(RuntimeTarget) -> Array[RuntimePreset]
+
+pub fn runtime_target_extension(RuntimeTarget) -> String
+
+pub fn runtime_target_format(RuntimeTarget) -> String
+
 pub fn runtime_target_from_string(String) -> RuntimeTarget
 
 pub fn runtime_target_names() -> Array[String]
 
+pub fn runtime_target_supports_collisions(RuntimeTarget) -> Bool
+
+pub fn runtime_target_supports_slices(RuntimeTarget) -> Bool
+
 pub fn runtime_targets() -> Array[RuntimeTarget]
+
+pub fn scale_sheet(SpriteSheet, Int) -> SpriteSheet
+
+pub fn select_frames(SpriteSheet, Array[String]) -> SpriteSheet
+
+pub fn select_frames_prefix(SpriteSheet, String) -> SpriteSheet
+
+pub fn select_slices_prefix(SpriteSheet, String) -> SpriteSheet
 
 pub fn sheet_find_frames(SpriteSheet, String) -> Array[SourceFrame]
 
@@ -137,11 +261,93 @@ pub fn sheet_trim_ratio(SpriteSheet) -> Double
 
 pub fn snap_rect(Rect, Int) -> Rect
 
+pub fn sort_frames_by_filename(SpriteSheet) -> SpriteSheet
+
+pub fn sort_slices_by_name(SpriteSheet) -> SpriteSheet
+
+pub fn strip_collision_boxes(SpriteSheet) -> SpriteSheet
+
+pub fn strip_slices(SpriteSheet) -> SpriteSheet
+
+pub fn strip_tags(SpriteSheet) -> SpriteSheet
+
 pub fn summarize_diagnostics(ArrayView[Diagnostic]) -> DiagnosticSummary
 
 pub fn total_duration(SpriteSheet) -> Int
 
+pub fn transform_area_delta(SpriteSheet, SpriteSheet) -> Int
+
+pub fn transform_duration_delta(SpriteSheet, SpriteSheet) -> Int
+
+pub fn transform_frame(SourceFrame, TransformOptions) -> SourceFrame
+
+pub fn transform_frame_count_delta(SpriteSheet, SpriteSheet) -> Int
+
+pub fn transform_frame_duration(SourceFrame, Int) -> SourceFrame
+
+pub fn transform_frame_name(SourceFrame, String) -> SourceFrame
+
+pub fn transform_frame_offset(SourceFrame, Point) -> SourceFrame
+
+pub fn transform_frame_scale(SourceFrame, Int) -> SourceFrame
+
+pub fn transform_frames(Array[SourceFrame], TransformOptions) -> Array[SourceFrame]
+
+pub fn transform_is_deterministic(SpriteSheet, TransformOptions) -> Bool
+
+pub fn transform_preserves_frame_count(SpriteSheet, SpriteSheet) -> Bool
+
+pub fn transform_preserves_slice_count(SpriteSheet, SpriteSheet) -> Bool
+
+pub fn transform_preserves_tag_count(SpriteSheet, SpriteSheet) -> Bool
+
+pub fn transform_sheet(SpriteSheet, TransformOptions) -> SpriteSheet
+
+pub fn transform_slice(Slice, TransformOptions) -> Slice
+
+pub fn transform_slice_key(SliceKey, TransformOptions) -> SliceKey
+
+pub fn transform_slices(Array[Slice], TransformOptions) -> Array[Slice]
+
+pub fn trim_empty_collision_boxes(SpriteSheet) -> SpriteSheet
+
 pub fn validate_sheet(SpriteSheet) -> Array[Diagnostic]
+
+pub fn validate_with_rules(SpriteSheet, Array[ValidationRule]) -> ValidationResult
+
+pub fn validate_workflow(SpriteSheet, WorkflowOptions) -> WorkflowReport
+
+pub fn validation_codes(ValidationResult) -> Array[String]
+
+pub fn validation_error_codes(ValidationResult) -> Array[String]
+
+pub fn validation_is_clean(ValidationResult) -> Bool
+
+pub fn validation_result_summary(ValidationResult) -> String
+
+pub fn validation_rule_names() -> Array[String]
+
+pub fn validation_warning_codes(ValidationResult) -> Array[String]
+
+pub fn workflow_artifact_kinds(WorkflowReport) -> Array[ArtifactKind]
+
+pub fn workflow_artifact_names(WorkflowReport) -> Array[String]
+
+pub fn workflow_diagnostics(WorkflowReport) -> DiagnosticSummary
+
+pub fn workflow_for_ci(String) -> WorkflowOptions
+
+pub fn workflow_for_editor(String) -> WorkflowOptions
+
+pub fn workflow_for_shipping(String) -> WorkflowOptions
+
+pub fn workflow_is_releasable(WorkflowReport) -> Bool
+
+pub fn workflow_rebuild_is_deterministic(SpriteSheet, WorkflowOptions) -> Bool
+
+pub fn workflow_status(WorkflowReport) -> String
+
+pub fn workflow_target_options(String, RuntimeTarget) -> WorkflowOptions
 
 // Errors
 pub suberror AnimationError {
@@ -163,7 +369,31 @@ pub struct AnimationClip {
   direction : Direction
   loop_mode : LoopMode
 } derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn AnimationClip::average_duration(Self) -> Double
+pub fn AnimationClip::contains_frame(Self, String) -> Bool
+pub fn AnimationClip::duration_at(Self, Int) -> Int?
+pub fn AnimationClip::duration_at_or(Self, Int, Int) -> Int
+pub fn AnimationClip::duration_sum(Self) -> Int
+pub fn AnimationClip::durations_copy(Self) -> Array[Int]
+pub fn AnimationClip::first_frame(Self) -> String?
+pub fn AnimationClip::frame_at(Self, Int) -> String?
+pub fn AnimationClip::frame_at_or(Self, Int, String) -> String
+pub fn AnimationClip::frame_count(Self) -> Int
+pub fn AnimationClip::frame_index(Self, String) -> Int?
+pub fn AnimationClip::frame_names(Self) -> Array[String]
+pub fn AnimationClip::has_duration(Self, Int) -> Bool
+pub fn AnimationClip::has_repeated_frame(Self) -> Bool
+pub fn AnimationClip::is_empty(Self) -> Bool
+pub fn AnimationClip::is_forward(Self) -> Bool
+pub fn AnimationClip::is_pingpong(Self) -> Bool
+pub fn AnimationClip::is_reverse(Self) -> Bool
+pub fn AnimationClip::is_single_frame(Self) -> Bool
+pub fn AnimationClip::last_frame(Self) -> String?
+pub fn AnimationClip::loop_count_for(Self, Int) -> Int
+pub fn AnimationClip::max_duration(Self) -> Int
+pub fn AnimationClip::min_duration(Self) -> Int
 pub fn AnimationClip::total_duration(Self) -> Int
+pub fn AnimationClip::unique_frame_count(Self) -> Int
 
 pub struct AnimationMachine {
   initial : String
@@ -183,6 +413,56 @@ pub struct AnimationMetrics {
   looped : Bool
 } derive(Eq, ToJson, @debug.Debug, @json.FromJson)
 
+pub enum ArtifactKind {
+  Atlas
+  Animation
+  Runtime
+  Diagnostics
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+
+pub struct AssetCatalog {
+  entries : Array[CatalogEntry]
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn AssetCatalog::add(Self, String, SpriteSheet) -> Self
+pub fn AssetCatalog::average_frames(Self) -> Double
+pub fn AssetCatalog::duplicate_keys(Self) -> Array[String]
+pub fn AssetCatalog::empty() -> Self
+pub fn AssetCatalog::entry_count(Self) -> Int
+pub fn AssetCatalog::filter_invalid(Self) -> Self
+pub fn AssetCatalog::filter_prefix(Self, String) -> Self
+pub fn AssetCatalog::filter_valid(Self) -> Self
+pub fn AssetCatalog::find(Self, String) -> CatalogEntry?
+pub fn AssetCatalog::has_invalid(Self) -> Bool
+pub fn AssetCatalog::has_key(Self, String) -> Bool
+pub fn AssetCatalog::images(Self) -> Array[String]
+pub fn AssetCatalog::invalid_count(Self) -> Int
+pub fn AssetCatalog::is_unique(Self) -> Bool
+pub fn AssetCatalog::keys(Self) -> Array[String]
+pub fn AssetCatalog::largest_entry(Self) -> CatalogEntry?
+pub fn AssetCatalog::merge(Self, Self) -> Self
+pub fn AssetCatalog::remove(Self, String) -> Self
+pub fn AssetCatalog::sort_by_frames(Self) -> Self
+pub fn AssetCatalog::sort_by_key(Self) -> Self
+pub fn AssetCatalog::summary(Self) -> String
+pub fn AssetCatalog::to_json_string(Self, indent? : Int) -> String
+pub fn AssetCatalog::total_animations(Self) -> Int
+pub fn AssetCatalog::total_duration(Self) -> Int
+pub fn AssetCatalog::total_frames(Self) -> Int
+pub fn AssetCatalog::valid_count(Self) -> Int
+
+pub struct AtlasCandidate {
+  strategy : AtlasStrategy
+  size : Size
+  occupancy : Double
+  packed_area : Int
+  score : Double
+  valid : Bool
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn AtlasCandidate::area(Self) -> Int
+pub fn AtlasCandidate::aspect_ratio(Self) -> Double
+pub fn AtlasCandidate::is_square(Self) -> Bool
+pub fn AtlasCandidate::score_line(Self) -> String
+
 pub struct AtlasMetrics {
   width : Int
   height : Int
@@ -190,6 +470,14 @@ pub struct AtlasMetrics {
   packed_area : Int
   occupancy : Double
   padding_gaps : Int
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+
+pub enum AtlasObjective {
+  MinimizeArea
+  MinimizeWidth
+  MinimizeHeight
+  MaximizeOccupancy
+  Balanced
 } derive(Eq, ToJson, @debug.Debug, @json.FromJson)
 
 pub struct AtlasOptions {
@@ -204,14 +492,55 @@ pub struct AtlasPlan {
   frames : Array[PackedFrame]
   occupancy : Double
 } derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn AtlasPlan::area(Self) -> Int
 pub fn AtlasPlan::contains_all_frames(Self, SpriteSheet) -> Bool
+pub fn AtlasPlan::duration_sum(Self) -> Int
+pub fn AtlasPlan::first_frame(Self) -> PackedFrame?
 pub fn AtlasPlan::fits(Self, Size) -> Bool
+pub fn AtlasPlan::fits_size(Self, Size) -> Bool
+pub fn AtlasPlan::frame_count(Self) -> Int
+pub fn AtlasPlan::frame_index(Self, String) -> Int?
 pub fn AtlasPlan::frame_named(Self, String) -> PackedFrame?
+pub fn AtlasPlan::frame_names(Self) -> Array[String]
+pub fn AtlasPlan::has_frame(Self, String) -> Bool
+pub fn AtlasPlan::height(Self) -> Int
+pub fn AtlasPlan::is_empty(Self) -> Bool
+pub fn AtlasPlan::last_frame(Self) -> PackedFrame?
 pub fn AtlasPlan::max_frame_height(Self) -> Int
 pub fn AtlasPlan::max_frame_width(Self) -> Int
+pub fn AtlasPlan::max_height(Self) -> Int
+pub fn AtlasPlan::max_width(Self) -> Int
+pub fn AtlasPlan::occupancy_percent(Self) -> Double
 pub fn AtlasPlan::packed_area(Self) -> Int
 pub fn AtlasPlan::padding_gaps(Self) -> Int
+pub fn AtlasPlan::source_area(Self) -> Int
 pub fn AtlasPlan::to_json_string(Self, indent? : Int) -> String
+pub fn AtlasPlan::waste_area(Self) -> Int
+pub fn AtlasPlan::waste_ratio(Self) -> Double
+pub fn AtlasPlan::width(Self) -> Int
+
+pub struct AtlasProfile {
+  name : String
+  max_width : Int
+  padding : Int
+  strategy : AtlasStrategy
+  objective : AtlasObjective
+  mobile : Bool
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn AtlasProfile::fits(Self, SpriteSheet) -> Bool
+pub fn AtlasProfile::options(Self) -> AtlasOptions
+pub fn AtlasProfile::recommend(Self, SpriteSheet) -> AtlasCandidate
+pub fn AtlasProfile::to_json_string(Self, indent? : Int) -> String
+
+pub struct AtlasRecommendation {
+  best : AtlasCandidate
+  candidates : Array[AtlasCandidate]
+  objective : AtlasObjective
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn AtlasRecommendation::candidate_named(Self, AtlasStrategy) -> AtlasCandidate?
+pub fn AtlasRecommendation::occupancy_gain(Self) -> Double
+pub fn AtlasRecommendation::to_json_string(Self, indent? : Int) -> String
+pub fn AtlasRecommendation::valid_candidates(Self) -> Array[AtlasCandidate]
 
 pub enum AtlasStrategy {
   Rows
@@ -232,6 +561,21 @@ pub struct BenchmarkReport {
   warnings : Int
 } derive(Eq, ToJson, @debug.Debug, @json.FromJson)
 pub fn BenchmarkReport::to_json_string(Self, indent? : Int) -> String
+
+pub struct CatalogEntry {
+  key : String
+  image : String
+  frame_count : Int
+  animation_count : Int
+  slice_count : Int
+  duration : Int
+  valid : Bool
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+
+pub struct CatalogInput {
+  key : String
+  sheet : SpriteSheet
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
 
 pub struct CollisionBox {
   name : String
@@ -255,6 +599,20 @@ pub enum Direction {
   PingPong
 } derive(Eq, ToJson, @debug.Debug, @json.FromJson)
 pub fn Direction::from_string(String) -> Self
+
+pub struct EngineProfile {
+  name : String
+  target : RuntimeTarget
+  max_texture : Int
+  max_frames : Int
+  padding : Int
+  scale : Int
+  power_of_two : Bool
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn EngineProfile::adapter(Self) -> RuntimeAdapter
+pub fn EngineProfile::options(Self) -> AtlasOptions
+pub fn EngineProfile::to_json_string(Self, indent? : Int) -> String
+pub fn EngineProfile::usable_for(Self, SpriteSheet) -> Bool
 
 pub struct ExportBundle {
   sheet : SpriteSheet
@@ -308,6 +666,17 @@ pub struct Point {
   y : Int
 } derive(Eq, ToJson, @debug.Debug, @json.FromJson)
 
+pub struct QualityProfile {
+  name : String
+  max_errors : Int
+  max_warnings : Int
+  min_occupancy : Double
+  max_duration : Int
+  require_tags : Bool
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn QualityProfile::accepts(Self, QualityReport) -> Bool
+pub fn QualityProfile::to_json_string(Self, indent? : Int) -> String
+
 pub struct QualityReport {
   frame_count : Int
   animation_count : Int
@@ -348,21 +717,74 @@ pub struct Rect {
   h : Int
 } derive(Eq, ToJson, @debug.Debug, @json.FromJson)
 pub fn Rect::area(Self) -> Int
+pub fn Rect::area_with_padding(Self, Int) -> Int
+pub fn Rect::aspect_ratio(Self) -> Double
 pub fn Rect::bottom(Self) -> Int
+pub fn Rect::bottom_edge(Self) -> Int
 pub fn Rect::center(Self) -> Point
+pub fn Rect::center_x(Self) -> Int
+pub fn Rect::center_y(Self) -> Int
 pub fn Rect::clamp_to(Self, Self) -> Self
 pub fn Rect::contains_rect(Self, Self) -> Bool
 pub fn Rect::distance_to(Self, Self) -> Int
 pub fn Rect::expand(Self, Int) -> Self
+pub fn Rect::expanded_area(Self, Int) -> Int
+pub fn Rect::fits_inside(Self, Self) -> Bool
+pub fn Rect::grow_height(Self, Int) -> Self
+pub fn Rect::grow_width(Self, Int) -> Self
 pub fn Rect::inset(Self, Int) -> Self
 pub fn Rect::intersection(Self, Self) -> Self?
 pub fn Rect::is_empty(Self) -> Bool
 pub fn Rect::is_inside(Self, Self) -> Bool
+pub fn Rect::is_square(Self) -> Bool
+pub fn Rect::longest_edge(Self) -> Int
+pub fn Rect::move_to(Self, Int, Int) -> Self
 pub fn Rect::overlaps(Self, Self) -> Bool
+pub fn Rect::perimeter(Self) -> Int
 pub fn Rect::right(Self) -> Int
+pub fn Rect::right_edge(Self) -> Int
+pub fn Rect::shortest_edge(Self) -> Int
+pub fn Rect::shrink_height(Self, Int) -> Self
+pub fn Rect::shrink_width(Self, Int) -> Self
 pub fn Rect::touches(Self, Self) -> Bool
 pub fn Rect::translate(Self, Int, Int) -> Self
+pub fn Rect::translated_area(Self, Int, Int) -> Int
 pub fn Rect::union(Self, Self) -> Self
+pub fn Rect::with_origin(Self, Int, Int) -> Self
+pub fn Rect::with_size(Self, Int, Int) -> Self
+
+pub struct RuleFinding {
+  rule : ValidationRule
+  diagnostic : Diagnostic
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+
+pub struct RuntimeAdapter {
+  target : RuntimeTarget
+  extension_name : String
+  format_name : String
+  supports_nine_patch : Bool
+  supports_collisions : Bool
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn RuntimeAdapter::can_export(Self, ExportBundle) -> Bool
+pub fn RuntimeAdapter::emit(Self, ExportBundle) -> String
+pub fn RuntimeAdapter::emit_compact(Self, ExportBundle) -> String
+pub fn RuntimeAdapter::extension(Self) -> String
+pub fn RuntimeAdapter::for_target(RuntimeTarget) -> Self
+pub fn RuntimeAdapter::format(Self) -> String
+pub fn RuntimeAdapter::manifest_name(Self, String) -> String
+pub fn RuntimeAdapter::target_name(Self) -> String
+pub fn RuntimeAdapter::to_json_string(Self, indent? : Int) -> String
+pub fn RuntimeAdapter::validate_bundle(Self, ExportBundle) -> Array[Diagnostic]
+
+pub struct RuntimeManifest {
+  target : RuntimeTarget
+  name : String
+  extension : String
+  payload : String
+  diagnostics : Array[Diagnostic]
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn RuntimeManifest::to_json_string(Self, indent? : Int) -> String
+pub fn RuntimeManifest::valid(Self) -> Bool
 
 pub struct RuntimeOptions {
   target : RuntimeTarget
@@ -371,6 +793,18 @@ pub struct RuntimeOptions {
   include_slices : Bool
 } derive(Eq, ToJson, @debug.Debug, @json.FromJson)
 pub fn RuntimeOptions::default(target~ : RuntimeTarget) -> Self
+
+pub struct RuntimePreset {
+  name : String
+  target : RuntimeTarget
+  extension : String
+  indent : Int
+  include_diagnostics : Bool
+  include_slices : Bool
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn RuntimePreset::adapter(Self) -> RuntimeAdapter
+pub fn RuntimePreset::options(Self) -> RuntimeOptions
+pub fn RuntimePreset::to_json_string(Self, indent? : Int) -> String
 
 pub enum RuntimeTarget {
   Generic
@@ -434,6 +868,37 @@ pub struct SourceFrame {
   duration : Int
   boxes : Array[CollisionBox]
 } derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn SourceFrame::box_area(Self) -> Int
+pub fn SourceFrame::box_count(Self) -> Int
+pub fn SourceFrame::box_named(Self, String) -> CollisionBox?
+pub fn SourceFrame::box_names(Self) -> Array[String]
+pub fn SourceFrame::display_height(Self) -> Int
+pub fn SourceFrame::display_width(Self) -> Int
+pub fn SourceFrame::duration_or(Self, Int) -> Int
+pub fn SourceFrame::duration_seconds(Self) -> Double
+pub fn SourceFrame::frame_area(Self) -> Int
+pub fn SourceFrame::frame_center(Self) -> Point
+pub fn SourceFrame::has_box_named(Self, String) -> Bool
+pub fn SourceFrame::has_boxes(Self) -> Bool
+pub fn SourceFrame::has_collision(Self) -> Bool
+pub fn SourceFrame::is_landscape(Self) -> Bool
+pub fn SourceFrame::is_portrait(Self) -> Bool
+pub fn SourceFrame::is_square(Self) -> Bool
+pub fn SourceFrame::is_untrimmed(Self) -> Bool
+pub fn SourceFrame::max_box_area(Self) -> Int
+pub fn SourceFrame::min_box_area(Self) -> Int
+pub fn SourceFrame::occupancy(Self) -> Double
+pub fn SourceFrame::source_area(Self) -> Int
+pub fn SourceFrame::source_center(Self) -> Point
+pub fn SourceFrame::source_rect(Self) -> Rect
+pub fn SourceFrame::trim_bottom(Self) -> Int
+pub fn SourceFrame::trim_left(Self) -> Int
+pub fn SourceFrame::trim_ratio(Self) -> Double
+pub fn SourceFrame::trim_right(Self) -> Int
+pub fn SourceFrame::trim_top(Self) -> Int
+pub fn SourceFrame::trimmed_height(Self) -> Int
+pub fn SourceFrame::trimmed_rect(Self) -> Rect
+pub fn SourceFrame::trimmed_width(Self) -> Int
 pub fn SourceFrame::with_box(Self, name~ : String, rect~ : Rect) -> Self
 
 pub struct SpriteSheet {
@@ -443,8 +908,33 @@ pub struct SpriteSheet {
   tags : Array[FrameTag]
   slices : Array[Slice]
 } derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn SpriteSheet::animation_duration(Self) -> Int
+pub fn SpriteSheet::average_duration(Self) -> Double
+pub fn SpriteSheet::contains_image(Self, String) -> Bool
+pub fn SpriteSheet::empty_frame_count(Self) -> Int
 pub fn SpriteSheet::find_frame(Self, String) -> SourceFrame?
+pub fn SpriteSheet::first_frame(Self) -> SourceFrame?
 pub fn SpriteSheet::frame_at(Self, Int) -> SourceFrame?
+pub fn SpriteSheet::frame_at_or_first(Self, Int) -> SourceFrame?
+pub fn SpriteSheet::frame_count(Self) -> Int
+pub fn SpriteSheet::frame_index_or(Self, String, Int) -> Int
+pub fn SpriteSheet::frame_names_with_prefix(Self, String) -> Array[String]
+pub fn SpriteSheet::has_animation(Self) -> Bool
+pub fn SpriteSheet::has_nine_patch(Self) -> Bool
+pub fn SpriteSheet::has_rotated_frames(Self) -> Bool
+pub fn SpriteSheet::has_slice(Self, String) -> Bool
+pub fn SpriteSheet::has_tag(Self, String) -> Bool
+pub fn SpriteSheet::has_trimmed_frames(Self) -> Bool
+pub fn SpriteSheet::image_name(Self) -> String
+pub fn SpriteSheet::last_frame(Self) -> SourceFrame?
+pub fn SpriteSheet::sheet_area(Self) -> Int
+pub fn SpriteSheet::slice_count(Self) -> Int
+pub fn SpriteSheet::tag_count(Self) -> Int
+pub fn SpriteSheet::tag_names_sorted(Self) -> Array[String]
+pub fn SpriteSheet::total_box_count(Self) -> Int
+pub fn SpriteSheet::total_frame_area(Self) -> Int
+pub fn SpriteSheet::total_source_area(Self) -> Int
+pub fn SpriteSheet::valid_frame_count(Self) -> Int
 pub fn SpriteSheet::with_box(Self, filename~ : String, name~ : String, rect~ : Rect) -> Self
 
 pub struct StateTransition {
@@ -452,6 +942,85 @@ pub struct StateTransition {
   event : String
   to : String
 } derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+
+pub struct TransformOptions {
+  offset : Point
+  scale : Int
+  duration_scale : Int
+  rename_prefix : String
+  clamp_to_sheet : Bool
+  preserve_boxes : Bool
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn TransformOptions::default() -> Self
+pub fn TransformOptions::with_duration_scale(Self, Int) -> Self
+pub fn TransformOptions::with_offset(Self, Point) -> Self
+pub fn TransformOptions::with_prefix(Self, String) -> Self
+pub fn TransformOptions::with_scale(Self, Int) -> Self
+
+pub struct ValidationResult {
+  findings : Array[RuleFinding]
+  errors : Int
+  warnings : Int
+  passed : Bool
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn ValidationResult::diagnostics(Self) -> Array[Diagnostic]
+pub fn ValidationResult::findings_for(Self, ValidationRule) -> Array[RuleFinding]
+pub fn ValidationResult::has_code(Self, String) -> Bool
+pub fn ValidationResult::to_json_string(Self, indent? : Int) -> String
+
+pub enum ValidationRule {
+  SheetGeometry
+  FrameNames
+  Durations
+  AnimationTags
+  SliceKeyframes
+  CollisionBoxes
+  AtlasConstraints
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+
+pub struct WorkflowArtifact {
+  name : String
+  kind : ArtifactKind
+  payload : String
+  bytes : Int
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+
+pub enum WorkflowMode {
+  Development
+  Validation
+  Release
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+
+pub struct WorkflowOptions {
+  name : String
+  mode : WorkflowMode
+  atlas_strategy : AtlasStrategy
+  max_width : Int
+  padding : Int
+  runtime : RuntimeTarget
+  include_diagnostics : Bool
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn WorkflowOptions::development(String) -> Self
+pub fn WorkflowOptions::release(String) -> Self
+pub fn WorkflowOptions::validation(String) -> Self
+pub fn WorkflowOptions::with_atlas(Self, AtlasStrategy, Int, Int) -> Self
+pub fn WorkflowOptions::with_diagnostics(Self, Bool) -> Self
+pub fn WorkflowOptions::with_runtime(Self, RuntimeTarget) -> Self
+
+pub struct WorkflowReport {
+  name : String
+  mode : WorkflowMode
+  artifacts : Array[WorkflowArtifact]
+  errors : Int
+  warnings : Int
+  frame_count : Int
+  animation_count : Int
+  passed : Bool
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn WorkflowReport::artifact_named(Self, String) -> WorkflowArtifact?
+pub fn WorkflowReport::has_kind(Self, ArtifactKind) -> Bool
+pub fn WorkflowReport::to_json_string(Self, indent? : Int) -> String
+pub fn WorkflowReport::total_bytes(Self) -> Int
 
 // Type aliases
 

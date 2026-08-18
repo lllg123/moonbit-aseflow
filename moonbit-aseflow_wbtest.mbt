@@ -278,3 +278,54 @@ test "quality report exposes actionable counts" {
   inspect(report.passed, content="true")
   inspect(report.to_json_string(indent=0).contains("occupancy"), content="true")
 }
+
+///|
+test "workflow builds release artifacts" {
+  let sheet = parse_aseprite_json(sample_json())
+  let report = build_workflow(sheet, WorkflowOptions::release("hero"))
+  inspect(report.passed, content="true")
+  inspect(report.artifacts.length(), content="3")
+  inspect(report.artifact_named("hero.atlas") is Some(_), content="true")
+}
+
+///|
+test "catalog merges sheets and detects duplicate keys" {
+  let sheet = parse_aseprite_json(sample_json())
+  let catalog = catalog_from_sheets([
+    { key: "hero", sheet },
+    { key: "hero", sheet: { ..sheet, image: "hero_alt.png" } },
+  ])
+  inspect(catalog.total_frames(), content="4")
+  inspect(catalog.duplicate_keys().join(","), content="hero")
+  inspect(catalog.find("hero") is Some(_), content="true")
+}
+
+///|
+test "atlas recommendation compares candidate strategies" {
+  let sheet = parse_aseprite_json(sample_json())
+  let recommendation = recommend_atlas(sheet, max_width=64, padding=1)
+  inspect(recommendation.candidates.length() >= 3, content="true")
+  inspect(recommendation.best.size.w >= 0, content="true")
+  inspect(recommendation.best.valid, content="true")
+}
+
+///|
+test "runtime adapter emits target-specific manifest" {
+  let sheet = parse_aseprite_json(sample_json())
+  let bundle = build_export_bundle(sheet)
+  let adapter = RuntimeAdapter::for_target(Godot)
+  let manifest = adapter.emit(bundle)
+  inspect(manifest.contains("resource_format"), content="true")
+  inspect(adapter.extension(), content="tres")
+}
+
+///|
+test "validation rules report duplicate and geometry issues" {
+  let sheet = parse_aseprite_json(sample_json())
+  let frames = sheet.frames.copy()
+  frames[1] = { ..frames[1], filename: frames[0].filename, duration: 0 }
+  let result = run_validation_rules({ ..sheet, frames, })
+  inspect(result.errors >= 1, content="true")
+  inspect(result.warnings >= 1, content="true")
+  inspect(result.has_code("duplicate_frame_name"), content="true")
+}
