@@ -47,6 +47,9 @@ jobs:
           moon test --target wasm-gc
           moon test --target js
 
+      - name: CLI smoke test
+        run: moon run cmd/main
+
       - name: formatting
         run: |
           moon fmt --check

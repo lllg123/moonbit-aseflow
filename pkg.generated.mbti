@@ -7,7 +7,27 @@ import {
 }
 
 // Values
+pub fn all_animation_metrics(AnimationMachine) -> Array[AnimationMetrics]
+
+pub fn all_frame_metrics(SpriteSheet) -> Array[FrameMetrics]
+
+pub fn animation_contains(AnimationClip, String) -> Bool
+
+pub fn animation_metrics(AnimationClip) -> AnimationMetrics
+
+pub fn atlas_frame_names(AtlasPlan) -> Array[String]
+
+pub fn atlas_has_overlap(AtlasPlan) -> Bool
+
+pub fn atlas_is_deterministic(AtlasPlan, AtlasPlan) -> Bool
+
+pub fn atlas_metrics(AtlasPlan) -> AtlasMetrics
+
+pub fn atlas_source_bounds(AtlasPlan) -> Rect?
+
 pub fn attach_collision_slices(SpriteSheet) -> SpriteSheet
+
+pub fn average_frame_duration(SpriteSheet) -> Double
 
 pub fn benchmark_report(String, String, atlas? : AtlasOptions) -> BenchmarkReport raise
 
@@ -21,23 +41,101 @@ pub fn collect_nine_patches(SpriteSheet) -> Array[NinePatch]
 
 pub fn collect_nine_patches_at(SpriteSheet, Int) -> Array[NinePatch]
 
+pub fn compare_quality(QualityReport, QualityReport) -> Int
+
 pub fn convert_aseprite_json(String, indent? : Int) -> String raise
+
+pub fn diagnostics_error_count(SpriteSheet) -> Int
 
 pub fn diagnostics_to_json(Array[Diagnostic], indent? : Int) -> String
 
+pub fn diagnostics_warning_count(SpriteSheet) -> Int
+
 pub fn export_bundle_json(SpriteSheet, atlas? : AtlasOptions, indent? : Int) -> String
 
+pub fn export_runtime_bundle(ExportBundle, target~ : RuntimeTarget, indent? : Int) -> String
+
+pub fn export_runtime_bundle_with_options(ExportBundle, RuntimeOptions) -> String
+
+pub fn frame_area_ratio(SourceFrame) -> Double
+
+pub fn frame_metrics(SourceFrame) -> FrameMetrics
+
 pub fn has_errors(ArrayView[Diagnostic]) -> Bool
+
+pub fn machine_contains_clip(AnimationMachine, String) -> Bool
+
+pub fn machine_duration(AnimationMachine) -> Int
+
+pub fn machine_transition_count(AnimationMachine) -> Int
+
+pub fn machine_unique_frame_names(AnimationMachine) -> Array[String]
+
+pub fn normalize_rect(Rect) -> Rect
 
 pub fn pack_rows(SpriteSheet, options? : AtlasOptions) -> AtlasPlan
 
 pub fn pack_rows_checked(SpriteSheet, options? : AtlasOptions) -> AtlasPlan raise
 
+pub fn pack_strategy(SpriteSheet, strategy~ : AtlasStrategy, options? : AtlasOptions) -> AtlasPlan
+
+pub fn pack_strategy_checked(SpriteSheet, strategy~ : AtlasStrategy, options? : AtlasOptions) -> AtlasPlan raise
+
 pub fn parse_aseprite_json(String) -> SpriteSheet raise
 
 pub fn parse_sheet(String) -> SpriteSheet raise
 
+pub fn quality_gate(SpriteSheet, atlas? : AtlasOptions) -> Bool
+
+pub fn quality_report(SpriteSheet, atlas? : AtlasOptions) -> QualityReport
+
+pub fn rect_area_sum(ArrayView[Rect]) -> Int
+
+pub fn rect_bounds(ArrayView[Rect]) -> Rect?
+
+pub fn rects_overlap_any(ArrayView[Rect]) -> Bool
+
+pub fn runtime_target_from_string(String) -> RuntimeTarget
+
+pub fn runtime_target_names() -> Array[String]
+
+pub fn runtime_targets() -> Array[RuntimeTarget]
+
+pub fn sheet_find_frames(SpriteSheet, String) -> Array[SourceFrame]
+
+pub fn sheet_frame_index(SpriteSheet, String) -> Int?
+
+pub fn sheet_frame_names(SpriteSheet) -> Array[String]
+
+pub fn sheet_frames_with_boxes(SpriteSheet) -> Array[SourceFrame]
+
+pub fn sheet_frames_with_duration(SpriteSheet, Int) -> Array[SourceFrame]
+
+pub fn sheet_is_valid(SpriteSheet) -> Bool
+
+pub fn sheet_largest_frame(SpriteSheet) -> SourceFrame?
+
+pub fn sheet_longest_frame(SpriteSheet) -> SourceFrame?
+
+pub fn sheet_metrics(SpriteSheet) -> SheetMetrics
+
+pub fn sheet_slice_index(SpriteSheet, String) -> Int?
+
+pub fn sheet_slice_names(SpriteSheet) -> Array[String]
+
+pub fn sheet_source_occupancy(SpriteSheet) -> Double
+
+pub fn sheet_summary(SpriteSheet) -> String
+
+pub fn sheet_tag_index(SpriteSheet, String) -> Int?
+
+pub fn sheet_tag_names(SpriteSheet) -> Array[String]
+
 pub fn sheet_to_json(SpriteSheet, indent? : Int) -> String
+
+pub fn sheet_trim_ratio(SpriteSheet) -> Double
+
+pub fn snap_rect(Rect, Int) -> Rect
 
 pub fn summarize_diagnostics(ArrayView[Diagnostic]) -> DiagnosticSummary
 
@@ -77,6 +175,23 @@ pub fn AnimationMachine::to_json_string(Self, indent? : Int) -> String
 pub fn AnimationMachine::transition_target(Self, from~ : String, event~ : String) -> String?
 pub fn AnimationMachine::with_transition(Self, from~ : String, event~ : String, to~ : String) -> Self
 
+pub struct AnimationMetrics {
+  name : String
+  frame_count : Int
+  total_duration : Int
+  unique_frame_count : Int
+  looped : Bool
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+
+pub struct AtlasMetrics {
+  width : Int
+  height : Int
+  frame_count : Int
+  packed_area : Int
+  occupancy : Double
+  padding_gaps : Int
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+
 pub struct AtlasOptions {
   max_width : Int
   padding : Int
@@ -89,8 +204,20 @@ pub struct AtlasPlan {
   frames : Array[PackedFrame]
   occupancy : Double
 } derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn AtlasPlan::contains_all_frames(Self, SpriteSheet) -> Bool
+pub fn AtlasPlan::fits(Self, Size) -> Bool
+pub fn AtlasPlan::frame_named(Self, String) -> PackedFrame?
+pub fn AtlasPlan::max_frame_height(Self) -> Int
+pub fn AtlasPlan::max_frame_width(Self) -> Int
 pub fn AtlasPlan::packed_area(Self) -> Int
+pub fn AtlasPlan::padding_gaps(Self) -> Int
 pub fn AtlasPlan::to_json_string(Self, indent? : Int) -> String
+
+pub enum AtlasStrategy {
+  Rows
+  CompactRows
+  PowerOfTwo
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
 
 pub struct BenchmarkReport {
   name : String
@@ -137,6 +264,16 @@ pub struct ExportBundle {
   diagnostics : Array[Diagnostic]
 } derive(Eq, ToJson, @debug.Debug, @json.FromJson)
 
+pub struct FrameMetrics {
+  filename : String
+  frame_area : Int
+  source_area : Int
+  duration : Int
+  trimmed : Bool
+  rotated : Bool
+  collision_boxes : Int
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+
 pub struct FrameTag {
   name : String
   from : Int
@@ -171,6 +308,25 @@ pub struct Point {
   y : Int
 } derive(Eq, ToJson, @debug.Debug, @json.FromJson)
 
+pub struct QualityReport {
+  frame_count : Int
+  animation_count : Int
+  slice_count : Int
+  collision_box_count : Int
+  total_duration : Int
+  atlas_width : Int
+  atlas_height : Int
+  occupancy : Double
+  errors : Int
+  warnings : Int
+  passed : Bool
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn QualityReport::duration_per_frame(Self) -> Double
+pub fn QualityReport::frame_density(Self) -> Double
+pub fn QualityReport::has_warnings(Self) -> Bool
+pub fn QualityReport::summary_line(Self) -> String
+pub fn QualityReport::to_json_string(Self, indent? : Int) -> String
+
 type RawAsepriteSheet derive(Eq, ToJson, @debug.Debug, @json.FromJson)
 
 type RawFrame derive(Eq, ToJson, @debug.Debug, @json.FromJson)
@@ -193,13 +349,52 @@ pub struct Rect {
 } derive(Eq, ToJson, @debug.Debug, @json.FromJson)
 pub fn Rect::area(Self) -> Int
 pub fn Rect::bottom(Self) -> Int
+pub fn Rect::center(Self) -> Point
+pub fn Rect::clamp_to(Self, Self) -> Self
 pub fn Rect::contains_rect(Self, Self) -> Bool
+pub fn Rect::distance_to(Self, Self) -> Int
+pub fn Rect::expand(Self, Int) -> Self
+pub fn Rect::inset(Self, Int) -> Self
+pub fn Rect::intersection(Self, Self) -> Self?
 pub fn Rect::is_empty(Self) -> Bool
+pub fn Rect::is_inside(Self, Self) -> Bool
+pub fn Rect::overlaps(Self, Self) -> Bool
 pub fn Rect::right(Self) -> Int
+pub fn Rect::touches(Self, Self) -> Bool
+pub fn Rect::translate(Self, Int, Int) -> Self
+pub fn Rect::union(Self, Self) -> Self
+
+pub struct RuntimeOptions {
+  target : RuntimeTarget
+  indent : Int
+  include_diagnostics : Bool
+  include_slices : Bool
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn RuntimeOptions::default(target~ : RuntimeTarget) -> Self
+
+pub enum RuntimeTarget {
+  Generic
+  Godot
+  Phaser
+  MoonBit
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
 
 pub enum Severity {
   Error
   Warning
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+
+pub struct SheetMetrics {
+  image : String
+  frame_count : Int
+  tag_count : Int
+  slice_count : Int
+  total_frame_area : Int
+  total_source_area : Int
+  total_duration : Int
+  trimmed_frames : Int
+  rotated_frames : Int
+  collision_boxes : Int
 } derive(Eq, ToJson, @debug.Debug, @json.FromJson)
 
 pub struct Size {
@@ -207,6 +402,8 @@ pub struct Size {
   h : Int
 } derive(Eq, ToJson, @debug.Debug, @json.FromJson)
 pub fn Size::area(Self) -> Int
+pub fn Size::max(Self, Self) -> Self
+pub fn Size::scale(Self, Int) -> Self
 
 pub struct Slice {
   name : String

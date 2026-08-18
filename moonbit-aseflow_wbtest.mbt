@@ -220,3 +220,61 @@ test "benchmark report is reproducible" {
   inspect(report.packed_area, content="768")
   inspect(report.errors, content="0")
 }
+
+///|
+test "runtime presets export stable asset contract" {
+  let sheet = parse_aseprite_json(sample_json())
+  let bundle = build_export_bundle(sheet, atlas={ max_width: 40, padding: 1 })
+  let godot = export_runtime_bundle(bundle, target=Godot, indent=0)
+  let phaser = export_runtime_bundle(bundle, target=Phaser, indent=0)
+  let moonbit = export_runtime_bundle(bundle, target=MoonBit, indent=0)
+  inspect(godot.contains("resource_format"), content="true")
+  inspect(phaser.contains("animations"), content="true")
+  inspect(moonbit.contains("moonbit-aseflow"), content="true")
+  inspect(
+    godot == export_runtime_bundle(bundle, target=Godot, indent=0),
+    content="true",
+  )
+}
+
+///|
+test "advanced atlas strategies keep frames inside bounds" {
+  let sheet = parse_aseprite_json(sample_json())
+  let compact = pack_strategy(sheet, strategy=CompactRows, options={
+    max_width: 40,
+    padding: 1,
+  })
+  let power = pack_strategy(sheet, strategy=PowerOfTwo, options={
+    max_width: 40,
+    padding: 1,
+  })
+  inspect(compact.frames.length(), content="2")
+  inspect(power.size.w >= power.frames[0].packed.right(), content="true")
+  inspect(power.size.h >= power.frames[1].packed.bottom(), content="true")
+}
+
+///|
+test "geometry operations handle empty and touching rectangles" {
+  let outer = { x: 0, y: 0, w: 16, h: 16 }
+  let inner = { x: 4, y: 5, w: 4, h: 6 }
+  debug_inspect(
+    outer.intersection(inner),
+    content="Some({ x: 4, y: 5, w: 4, h: 6 })",
+  )
+  inspect(outer.inset(20).is_empty(), content="true")
+  debug_inspect(outer.translate(-4, 3), content="{ x: -4, y: 3, w: 16, h: 16 }")
+  debug_inspect(
+    outer.clamp_to({ x: 2, y: 2, w: 8, h: 8 }),
+    content="{ x: 2, y: 2, w: 8, h: 8 }",
+  )
+}
+
+///|
+test "quality report exposes actionable counts" {
+  let sheet = parse_aseprite_json(sample_json())
+  let report = quality_report(sheet, atlas={ max_width: 40, padding: 1 })
+  inspect(report.frame_count, content="2")
+  inspect(report.animation_count, content="1")
+  inspect(report.passed, content="true")
+  inspect(report.to_json_string(indent=0).contains("occupancy"), content="true")
+}

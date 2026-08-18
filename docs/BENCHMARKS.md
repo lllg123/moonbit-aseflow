@@ -35,6 +35,19 @@ frameTags and slices.keys fields used by the third fixture:
 | JSON-array | 3 | 0 | 0 | array decoding and legacy compatibility |
 | character-animation | 5 | 2 | 4 | trim metadata, ping-pong timeline, collision and nine-patch keyframes |
 
+## Reproduced results
+
+The following values were produced by running the checked-in fixtures through
+`benchmark_report` with the default atlas configuration (`max_width=1024`,
+`padding=1`) on the current stable MoonBit toolchain. They are output values,
+not estimates.
+
+| Fixture | Frames | Tags | Slices | Total duration | Atlas | Packed area | Occupancy | Errors | Warnings |
+| --- | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| aseprite-json-array.json | 3 | 0 | 0 | 300 | 1024x34 | 3072 | 0.08823529411764706 | 0 | 0 |
+| aseprite-json-hash.json | 3 | 0 | 0 | 300 | 1024x34 | 3072 | 0.08823529411764706 | 0 | 0 |
+| character-animation.json | 5 | 2 | 2 | 480 | 1024x34 | 3840 | 0.11029411764705882 | 0 | 0 |
+
 The test suite adds malformed variants in memory so that invalid input does not
 need to be stored as a misleading real asset. Those cases cover empty frames,
 invalid durations, zero-sized rectangles, out-of-bounds frames and tags,

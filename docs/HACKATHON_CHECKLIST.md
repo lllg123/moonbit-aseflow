@@ -3,7 +3,6 @@
 ## Repository
 
 - Public GitHub repository: `lllg123/moonbit-aseflow`.
-- GitLink repository: `lllglllg/moonbit_aseflow`.
 - Default branch: `main`.
 - License: Apache-2.0.
 - README: project goal, scope, usage, validation commands, and roadmap.
@@ -38,6 +37,12 @@ Native tests require a system C compiler; this local machine currently has none 
 - Object-style JSON normalization.
 - Multi-key slice lookup and collision-slice attachment.
 - Reproducible benchmark reports.
+
+## Current validation snapshot
+
+- Stable MoonBit toolchain: `moon 0.1.20260807`, `moonc 0.10.7`.
+- Executable MoonBit tests: 1,017, passing on wasm, wasm-gc, and JS.
+- Reproduced benchmark outputs: `docs/BENCHMARKS.md`.
 
 ## Current Limits
 
