@@ -161,5 +161,5 @@ pub fn AnimationMachine::to_json_string(
   self : AnimationMachine,
   indent? : Int = 2,
 ) -> String {
-  self.to_json().stringify(indent~)
+  ToJson::to_json(self).stringify(indent~)
 }

@@ -59,6 +59,8 @@ pub fn best_width_for_area(SpriteSheet, Array[Int], Int) -> AtlasCandidate?
 
 pub fn best_width_for_occupancy(SpriteSheet, Array[Int], Int) -> AtlasCandidate?
 
+pub fn build_delivery_workflow(SpriteSheet, String, target~ : RuntimeTarget, mobile~ : Bool, quality~ : String) -> WorkflowReport?
+
 pub fn build_export_bundle(SpriteSheet, atlas? : AtlasOptions) -> ExportBundle
 
 pub fn build_machine(SpriteSheet, initial? : String) -> AnimationMachine
@@ -82,6 +84,8 @@ pub fn collect_nine_patches(SpriteSheet) -> Array[NinePatch]
 pub fn collect_nine_patches_at(SpriteSheet, Int) -> Array[NinePatch]
 
 pub fn compare_quality(QualityReport, QualityReport) -> Int
+
+pub fn compatible_delivery_targets(SpriteSheet, mobile~ : Bool) -> Array[RuntimeTarget]
 
 pub fn convert_aseprite_json(String, indent? : Int) -> String raise
 
@@ -157,6 +161,10 @@ pub fn parse_sheet(String) -> SpriteSheet raise
 
 pub fn passing_quality_profiles(QualityReport) -> Array[QualityProfile]
 
+pub fn profile_selection_is_compatible(DeliveryProfiles) -> Bool
+
+pub fn profile_selection_summary(DeliveryProfiles) -> String
+
 pub fn quality_gate(SpriteSheet, atlas? : AtlasOptions) -> Bool
 
 pub fn quality_profile_count() -> Int
@@ -218,6 +226,8 @@ pub fn runtime_target_supports_slices(RuntimeTarget) -> Bool
 pub fn runtime_targets() -> Array[RuntimeTarget]
 
 pub fn scale_sheet(SpriteSheet, Int) -> SpriteSheet
+
+pub fn select_delivery_profiles(SpriteSheet, target~ : RuntimeTarget, mobile~ : Bool, quality~ : String) -> DeliveryProfiles?
 
 pub fn select_frames(SpriteSheet, Array[String]) -> SpriteSheet
 
@@ -581,6 +591,16 @@ pub struct CollisionBox {
   name : String
   rect : Rect
 } derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+
+pub struct DeliveryProfiles {
+  atlas : AtlasProfile
+  engine : EngineProfile
+  quality : QualityProfile
+  runtime : RuntimePreset
+} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+pub fn DeliveryProfiles::names(Self) -> Array[String]
+pub fn DeliveryProfiles::runtime_options(Self) -> RuntimeOptions
+pub fn DeliveryProfiles::workflow_options(Self, String) -> WorkflowOptions
 
 pub struct Diagnostic {
   severity : Severity

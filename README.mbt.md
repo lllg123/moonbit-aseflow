@@ -71,7 +71,7 @@ workloads are recorded in [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md).
 
 ## Tests and CI
 
-The repository contains 1,022 executable MoonBit tests, including a boundary
+The repository contains 1,023 executable MoonBit tests, including a boundary
 matrix for rectangle and atlas invariants. CI installs the current MoonBit
 stable toolchain, updates the registry, checks every backend with warnings
 denied, runs wasm/wasm-gc/JS tests, verifies formatting and generated

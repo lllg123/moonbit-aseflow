@@ -103,5 +103,5 @@ pub fn AtlasPlan::packed_area(self : AtlasPlan) -> Int {
 
 ///|
 pub fn AtlasPlan::to_json_string(self : AtlasPlan, indent? : Int = 2) -> String {
-  self.to_json().stringify(indent~)
+  ToJson::to_json(self).stringify(indent~)
 }

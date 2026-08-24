@@ -164,5 +164,5 @@ pub fn diagnostics_to_json(
   diagnostics : Array[Diagnostic],
   indent? : Int = 2,
 ) -> String {
-  diagnostics.to_json().stringify(indent~)
+  ToJson::to_json(diagnostics).stringify(indent~)
 }

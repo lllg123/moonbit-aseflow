@@ -56,7 +56,7 @@ pub fn ValidationResult::to_json_string(
   self : ValidationResult,
   indent? : Int = 2,
 ) -> String {
-  self.to_json().stringify(indent~)
+  ToJson::to_json(self).stringify(indent~)
 }
 
 ///|

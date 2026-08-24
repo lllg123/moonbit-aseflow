@@ -329,3 +329,45 @@ test "validation rules report duplicate and geometry issues" {
   inspect(result.warnings >= 1, content="true")
   inspect(result.has_code("duplicate_frame_name"), content="true")
 }
+
+///|
+test "curated delivery profiles cover supported runtimes" {
+  let sheet = parse_aseprite_json(sample_json())
+  inspect(atlas_profile_count(), content="5")
+  inspect(mobile_atlas_profiles().length(), content="2")
+  inspect(atlas_profile_named("desktop-balanced") is Some(_), content="true")
+  inspect(engine_profile_count(), content="6")
+  inspect(engine_profiles_for(Godot).length(), content="2")
+  inspect(engine_profile_named("phaser-web") is Some(_), content="true")
+  inspect(quality_profile_count(), content="5")
+  inspect(quality_profile_named("strict-ci") is Some(_), content="true")
+  inspect(runtime_preset_count(), content="6")
+  inspect(runtime_presets_for(Phaser).length(), content="2")
+  inspect(runtime_preset_named("moonbit-module") is Some(_), content="true")
+  inspect(best_atlas_profile(sheet, true) is Some(_), content="true")
+  inspect(best_engine_profile(sheet, Godot) is Some(_), content="true")
+}
+
+///|
+test "delivery profile selection reports compatible runtime choices" {
+  let sheet = parse_aseprite_json(sample_json())
+  let selection = select_delivery_profiles(
+    sheet,
+    target=Godot,
+    mobile=true,
+    quality="release",
+  )
+  inspect(selection is Some(_), content="true")
+  match selection {
+    Some(value) => {
+      inspect(value.runtime.extension, content="tres")
+      inspect(value.quality.name, content="release")
+      inspect(profile_selection_is_compatible(value), content="true")
+      inspect(
+        profile_selection_summary(value).contains("godot"),
+        content="true",
+      )
+    }
+    None => fail("expected a compatible delivery profile")
+  }
+}

@@ -44,7 +44,7 @@ pub fn QualityReport::to_json_string(
   self : QualityReport,
   indent? : Int = 2,
 ) -> String {
-  self.to_json().stringify(indent~)
+  ToJson::to_json(self).stringify(indent~)
 }
 
 ///|

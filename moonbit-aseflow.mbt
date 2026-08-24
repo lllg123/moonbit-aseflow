@@ -135,7 +135,7 @@ pub fn parse_sheet(text : String) -> SpriteSheet raise {
 
 ///|
 pub fn sheet_to_json(sheet : SpriteSheet, indent? : Int = 2) -> String {
-  sheet.to_json().stringify(indent~)
+  ToJson::to_json(sheet).stringify(indent~)
 }
 
 ///|

@@ -1,6 +1,7 @@
 # Sources and Prior Art
 
-moonbit-aseflow is an original MoonBit implementation written for the MoonBit August Hackathon. It does not vendor code from Aseprite, game engines, or existing MoonBit packages.
+moonbit-aseflow is an original MoonBit implementation. It does not vendor
+code from Aseprite, game engines, or existing MoonBit packages.
 
 ## Format References
 
@@ -28,7 +29,3 @@ No mature MoonBit package with the same Aseprite-to-animation-pipeline scope was
 The checked-in benchmark fixtures keep the public Aseprite field shape and
 separate sourced examples from project-owned representative data. See
 `docs/BENCHMARKS.md` for the exact provenance and coverage matrix.
-
-## Authorship
-
-The repository history uses the configured repository owner identity only. There are no fabricated contributors or copied upstream commits.

@@ -42,7 +42,7 @@ fn runtime_metadata(bundle : ExportBundle, target : RuntimeTarget) -> String {
   ",\"animations\":" +
   bundle.machine.to_json_string(indent=0) +
   ",\"nine_patches\":" +
-  bundle.nine_patches.to_json().stringify(indent=0) +
+  ToJson::to_json(bundle.nine_patches).stringify(indent=0) +
   ",\"diagnostics\":{\"errors\":" +
   report.errors.to_string() +
   ",\"warnings\":" +
@@ -67,7 +67,7 @@ fn godot_resource(bundle : ExportBundle, _indent : Int) -> String {
 ///|
 fn phaser_manifest(bundle : ExportBundle) -> String {
   let machine = bundle.machine.to_json_string(indent=0)
-  let frames = bundle.atlas.frames.to_json().stringify(indent=0)
+  let frames = ToJson::to_json(bundle.atlas.frames).stringify(indent=0)
   "{\"format\":\"phaser-atlas-json-hash\",\"textures\":\"" +
   bundle.sheet.image +
   "\",\"frames\":" +
@@ -79,7 +79,7 @@ fn phaser_manifest(bundle : ExportBundle) -> String {
 
 ///|
 fn moonbit_manifest(bundle : ExportBundle) -> String {
-  let sheet = bundle.sheet.to_json().stringify(indent=0)
+  let sheet = ToJson::to_json(bundle.sheet).stringify(indent=0)
   let atlas = bundle.atlas.to_json_string(indent=0)
   "{\"format\":\"moonbit-aseflow\",\"module\":\"lllg123/moonbit-aseflow\"," +
   "\"sheet\":" +

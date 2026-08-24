@@ -28,7 +28,7 @@ pub fn export_bundle_json(
   atlas? : AtlasOptions = AtlasOptions::default(),
   indent? : Int = 2,
 ) -> String {
-  build_export_bundle(sheet, atlas~).to_json().stringify(indent~)
+  ToJson::to_json(build_export_bundle(sheet, atlas~)).stringify(indent~)
 }
 
 ///|

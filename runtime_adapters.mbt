@@ -119,7 +119,7 @@ pub fn RuntimeAdapter::to_json_string(
   self : RuntimeAdapter,
   indent? : Int = 2,
 ) -> String {
-  self.to_json().stringify(indent~)
+  ToJson::to_json(self).stringify(indent~)
 }
 
 ///|
@@ -162,7 +162,7 @@ pub fn RuntimeManifest::to_json_string(
   self : RuntimeManifest,
   indent? : Int = 2,
 ) -> String {
-  self.to_json().stringify(indent~)
+  ToJson::to_json(self).stringify(indent~)
 }
 
 ///|
